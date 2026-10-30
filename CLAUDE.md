@@ -1,6 +1,6 @@
 # Project: animated YouTube channel
 
-An avatar-led channel of short vertical, low-poly 3D conversations between **The Builder** and **The AI** (a small orange cube), about building with AI, startups and building in public. The full vision is in `PROJECT_MASTER_BREIF.md`.
+An avatar-led channel of short vertical, low-poly 3D conversations between **The Builder** and **Junior** (a small orange cube AI that runs on Claude), about building with AI, startups and building in public. The full vision is in `PROJECT_MASTER_BREIF.md`.
 
 ## Read first
 - `CHARACTER_BIBLE.md`: the single source of truth for both characters. Read it before any script, scene or character work.
@@ -8,7 +8,7 @@ An avatar-led channel of short vertical, low-poly 3D conversations between **The
 
 ## Rules
 - **The characters never change inside an episode.** Do not edit `lib/characters/`, `CHARACTER_BIBLE.md`, `config/voices.json` or `golden/` while working on an episode. A character change goes through the bible's change process, with Isaac's approval.
-- **Our AI is not Claude** or any real AI product. Never name it after one, make it look like one, or imply endorsement. Real tools may be named accurately in scripts.
+- **The AI is called Junior, and in the story it runs on Claude** (see the bible, section 1). Never call the cube "Claude", never use Anthropic's logo or brand assets, and never imply that Anthropic made, approves or sponsors it. Real tools may be named accurately.
 - **Real claims only.** Tutorials and results come from experiments Isaac actually ran.
 - **Secrets** (for example `ELEVENLABS_API_KEY`) live in `.env`, which is gitignored and never served, printed or logged. `.env.example` lists the names only.
 - **Generated files stay out of git:** `frames/`, `stills/`, `vo/`, `sfx/`, `out/`, `node_modules/` and every `*.mp4`.

@@ -1,6 +1,6 @@
 # Character Bible
 
-**Version 0.1, draft, not locked.** Isaac locks it. Until then, nothing here is final.
+**Version 0.2, draft, not locked.** Isaac locks it. Until then, nothing here is final.
 
 This file is the single source of truth for who The Builder and The AI are: how they look, move, sound and behave. Every episode uses these characters unchanged.
 
@@ -14,8 +14,13 @@ Sources: `PROJECT_MASTER_BREIF.md` (sections 3 to 6) and the concept images in `
 
 | Character | Working name | Final name |
 |---|---|---|
-| The Builder | The Builder | **Open: Isaac decides** |
-| The AI | The AI | **Open: Isaac decides.** Must be original. Never "Claude" or the name of any real AI product, brand or mascot. Check the name before locking it (search YouTube, app stores, trademarks). |
+| The Builder | The Builder | **Open: Isaac provides it later** |
+| The AI | The AI | **Junior** (Isaac, 2026-10-30). |
+
+**Junior and Claude.** In the story, Junior runs on Claude, which is true: the real Junior is Isaac's AI assistant built on Claude Code. Junior is our own character with its own name and design.
+- **Allowed:** calling the cube "Junior"; Junior saying it runs on Claude; naming Claude, Claude Code and other tools accurately in scripts and tutorials.
+- **Not allowed:** calling the cube "Claude"; using Anthropic's logo, spark mark or other brand assets; saying or implying Anthropic made, approves or sponsors Junior or the channel.
+- **Channel descriptions** carry "Not affiliated with Anthropic."
 
 ---
 
@@ -77,10 +82,9 @@ He is seated at the desk in the main set, so normally only his upper body acts. 
 
 - **Body:** a small orange box, a little wider than it is tall. Flat warm orange-coral, no texture, no logo, no screen-face, no antenna, no extra mechanical detail.
 - **Face:** two square dark eyes in the upper half of the front face. **No mouth.** All its expression comes from the eyes and how the body moves.
-- **Limbs: open, Isaac decides.** The hero concept shows small blocky side arms and four short legs. The brief says "no complicated robot anatomy" and has it floating. Options:
-  - keep the arms and legs, tucked or dangling while it floats;
-  - keep the arms only;
-  - a plain box.
+- **Limbs (Isaac, 2026-10-30):** exactly as in the hero concept. One small blocky arm on each side at mid-height, and four short blocky legs underneath, two at the front and two at the back. They are simple blocks with no joints or hands.
+  - While it floats, the legs hang straight down and follow the body with a slight delay. The arms move only with the body's tilt and bounce, never on their own.
+  - The concept shows it standing on a surface. If it lands, all four feet touch the surface exactly.
 - **Size:** body width about equal to the Builder's head width including hair; body height about 0.6 of his head height including hair. These are approximate measurements from the hero concept and get locked as numbers in Phase D.
 - It must stay recognisable as a tiny shape on a phone screen.
 
@@ -93,7 +97,7 @@ He is seated at the desk in the main set, so normally only his upper body acts. 
 
 Intelligent, calm, logical, analytical, helpful, slightly sarcastic, occasionally brutally honest, naturally funny, supportive underneath the dry humour.
 
-Its comedy comes from calm delivery and sharp observations. It is never cruel, never an overexcited cartoon robot, and it never claims to be a real AI product.
+Its comedy comes from calm delivery and sharp observations. It is never cruel, never an overexcited cartoon robot, and it never claims to be made or endorsed by Anthropic (see section 1).
 
 ### 3.3 States (the motion table from the brief)
 
@@ -163,8 +167,9 @@ Keep it natural, concise and intelligent, with no exposition. Not every episode 
 
 ## 7. Open items before version 1.0
 
-- [ ] Names for both characters (section 1).
-- [ ] The AI's limbs (section 3.1).
+- [x] The AI's name: Junior (section 1).
+- [ ] The Builder's name (Isaac provides it later).
+- [x] The AI's limbs: as in the concept (section 3.1).
 - [ ] Concept images for the five unillustrated expressions, both turnarounds, the AI's eye states, and the empty set.
 - [ ] Phase D: material base colours, proportions as numbers, hover height and float amplitude, all approved through stills.
 - [ ] Voices picked and locked in `config/voices.json`.
@@ -185,3 +190,4 @@ Never change a character to suit one episode.
 ## Change log
 
 - 0.1, 2026-10-30, Junior for Isaac: first draft from the brief and the two concept images.
+- 0.2, 2026-10-30, Junior for Isaac: the AI is named Junior and runs on Claude in the story (Isaac); arms and legs kept as in the concept (Isaac).

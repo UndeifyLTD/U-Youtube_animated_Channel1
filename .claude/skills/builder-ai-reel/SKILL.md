@@ -1,6 +1,6 @@
 ---
 name: builder-ai-reel
-description: Make an episode of the channel - a short vertical (9:16) low-poly 3D reel of a conversation between The Builder and The AI (our orange cube). Covers script, voices, timeline, the shared three.js scene rendered frame by frame in headless Chrome, shots, mix and mp4, plus QA rules against buggy movement and character drift. Use whenever an episode, script, render or character change is requested in this repo.
+description: Make an episode of the channel - a short vertical (9:16) low-poly 3D reel of a conversation between The Builder and Junior (our orange cube AI). Covers script, voices, timeline, the shared three.js scene rendered frame by frame in headless Chrome, shots, mix and mp4, plus QA rules against buggy movement and character drift. Use whenever an episode, script, render or character change is requested in this repo.
 ---
 
 # Builder <-> AI reel: how to make an episode
@@ -25,7 +25,7 @@ Work in this order and don't skip ahead: **bible -> brief -> script -> voices ->
 6. **Don't publish anything.** You deliver an mp4 file. Posting to Instagram/X/etc. is the user's call.
 7. If something in this file conflicts with what the user asks, the user wins. If something is missing (no key, no ffmpeg, no Chrome), say exactly what and offer the closest alternative. Never fake success.
 8. **The characters never change inside an episode.** Never edit `lib/characters/`, `CHARACTER_BIBLE.md`, the voice settings in `config/voices.json` or the files in `golden/` while making an episode. If a story seems to need a character change (a new expression, a new gesture, a costume), stop and propose it to Isaac as a library change: bible first, then code, then new golden frames, all approved by him, with a line in the bible's change log.
-9. **Our AI is not Claude.** It is our own original character with its own name (see the bible). Never name it after, or make it look like, a real AI product or brand. Real tools (Claude Code, ChatGPT and others) may be mentioned by name and used accurately, but the cube never claims to be them or to be endorsed by them.
+9. **Our AI is Junior, and Junior runs on Claude.** Follow the bible, section 1. Never call the cube "Claude", never use Anthropic's logo or brand assets, and never say or imply that Anthropic made, approves or sponsors Junior. Real tools (Claude, Claude Code, ChatGPT and others) may be named and used accurately.
 10. **Keep the render server private.** The static server binds to `127.0.0.1` only and refuses any path that starts with a dot (`.env`, `.git`). Chrome's debugging port stays on localhost with a throwaway profile.
 
 ## 1. Requirements check (do this in the first minute)
@@ -310,7 +310,7 @@ The characters, the set and the palette are **fixed** by `CHARACTER_BIBLE.md` an
 5. **Subtitle lint**: every chunk <= 2 lines at 54 px in 880 px (measure with `getBoundingClientRect` for each chunk), min 0.7 s on screen, no overlap.
 6. **Audio lint**: render the mix, analyse for clicks (a sample jump > 0.5 within 1 ms outside speech) and clipping; confirm no stem is older than `timeline.mjs` (compare mtimes in `make.mjs`).
 7. **Golden check (character drift)**: render the fixed poses listed in `golden/README.md` (each character, neutral, front and three-quarter, fixed camera and lights) and compare them pixel by pixel with the approved frames in `golden/`. Any difference above the threshold in that file fails the check. A failure means something changed the characters: find it and undo it. Only Isaac approves new golden frames (rule 8).
-8. **Bible lint**: every expression, gesture, AI state and shot name used in `timeline.mjs` exists in the bible's tables; the AI is never named after a real product in the script or subtitles.
+8. **Bible lint**: every expression, gesture, AI state and shot name used in `timeline.mjs` exists in the bible's tables; the cube is called Junior (never "Claude") in the script and subtitles, and no line implies Anthropic made or endorses it.
 
 ### 8.3 Stills and contact sheet
 
@@ -322,7 +322,7 @@ The characters, the set and the palette are **fixed** by `CHARACTER_BIBLE.md` an
 
 The format is **a conversation between The Builder (the dreamer) and The AI (the realist).** Their personalities, voice and dialogue rules are in the bible; every line must sound like the character the bible describes. Isaac leads on what the episode says; you draft at about 75% and he edits. Scripts live in `episodes/<ep>/script.md`, one line per beat, with the speaker, the expression or AI state from the bible, and the audio tag.
 
-1. **Open with a hook.** The first line puts a situation, a claim or a confession on the table in one breath. By the end of the first line the viewer knows who is talking to whom and what the tension is. Use the AI's own name from the bible when a name is needed; never "Claude" or any other real product.
+1. **Open with a hook.** The first line puts a situation, a claim or a confession on the table in one breath. By the end of the first line the viewer knows who is talking to whom and what the tension is. When the AI is named, it is Junior. It may say it runs on Claude; it is never called Claude.
 2. **Each line answers or escalates the previous one.** The AI reacts to what the Builder actually said (a literal reading, a dry correction, an unexpected agreement, an observation he didn't want), then the Builder pushes back. Think ping-pong, not two monologues. The AI genuinely helps underneath the sarcasm.
 3. **Keep it relatable.** Pick moments any developer who works with an AI assistant has lived: late-night debugging, scope creep, tests that pass for the wrong reason, a confident wrong answer, rewriting a thing that worked, shipping, burnout, imposter feelings, naming things, the AI's habits (over-agreeing, over-explaining, over-engineering). Real specifics beat generic jokes. Don't explain the joke.
 4. **Short lines.** Average <= 8 words, nothing over ~15. Total about 60-120 spoken words for about 50 s. The AI's lines are usually shorter than the Builder's.
@@ -381,7 +381,7 @@ ffmpeg -nostdin -y -framerate 30 -i frames/f%04d.jpg -i mix.wav -c:v libx264 -cr
 - [ ] Requirements, GPU probe passes (no SwiftShader), key present but never printed.
 - [ ] `CHARACTER_BIBLE.md` read; no library change needed (or proposed to Isaac and approved first).
 - [ ] Brief in 3-5 lines: topic, pillar, length, set, the real experiment behind any claims.
-- [ ] Script: hook first line, ping-pong in character, relatable, funny last line; AI uses its own name, never a real product's.
+- [ ] Script: hook first line, ping-pong in character, relatable, funny last line; the AI is Junior, never called Claude.
 - [ ] Takes generated (2-3 alternates for key lines), wav + word timings printed.
 - [ ] `timeline.mjs`: cues trimmed, gaps for rhythm, `END_T`, shots with reasons.
 - [ ] `build-film.mjs`: buses, envelopes, subtitle chunks; `make.mjs` runs everything in order.
