@@ -4,6 +4,7 @@ An avatar-led channel of short vertical, low-poly 3D conversations between **The
 
 ## Read first
 - `CHARACTER_BIBLE.md`: the single source of truth for both characters. Read it before any script, scene or character work.
+- `docs/channel-strategy.md`: who we talk to, hook rules, the next step and what we measure. Read it before writing a script.
 - `.claude/skills/builder-ai-reel/SKILL.md`: how an episode gets made (script, voices, timeline, render, checks, mix). Use it for any episode or render work.
 
 ## Rules

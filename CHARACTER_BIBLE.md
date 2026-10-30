@@ -1,6 +1,6 @@
 # Character Bible
 
-**Version 0.2, draft, not locked.** Isaac locks it. Until then, nothing here is final.
+**Version 0.3, draft, not locked.** Isaac locks it. Until then, nothing here is final.
 
 This file is the single source of truth for who The Builder and The AI are: how they look, move, sound and behave. Every episode uses these characters unchanged.
 
@@ -123,12 +123,12 @@ Avoid walking, running, jumping, complex mechanical movement and physics.
 
 | | The Builder | The AI |
 |---|---|---|
-| Who | young adult male | the AI |
+| Who | young adult male, American English accent (Isaac, 2026-10-30) | the AI |
 | Quality | natural, expressive, conversational | medium-low pitch, calm, smooth, slightly robotic, clear pronunciation |
 | Energy | curious and energetic | minimal emotional exaggeration, well-timed pauses, dry |
 | Never | shouty or cartoonish | overexcited or cartoon-robot |
 
-The exact voice id, model and base settings for each character are locked in `config/voices.json` once Isaac picks them. Never choose a new voice for an episode.
+Isaac picks both voices from ElevenLabs, or a better provider if he finds one. The exact voice id, model and base settings for each character are then locked in `config/voices.json`. Never choose a new voice for an episode.
 
 ---
 
@@ -172,6 +172,7 @@ Keep it natural, concise and intelligent, with no exposition. Not every episode 
 - [x] The AI's limbs: as in the concept (section 3.1).
 - [ ] Concept images for the five unillustrated expressions, both turnarounds, the AI's eye states, and the empty set.
 - [ ] Phase D: material base colours, proportions as numbers, hover height and float amplitude, all approved through stills.
+- [x] The audience is builders in Africa first, and the Builder keeps his concept look (skin tone included) with an American-sounding voice (Isaac, 2026-10-30).
 - [ ] Voices picked and locked in `config/voices.json`.
 - [ ] Golden frames approved by Isaac.
 
@@ -191,3 +192,4 @@ Never change a character to suit one episode.
 
 - 0.1, 2026-10-30, Junior for Isaac: first draft from the brief and the two concept images.
 - 0.2, 2026-10-30, Junior for Isaac: the AI is named Junior and runs on Claude in the story (Isaac); arms and legs kept as in the concept (Isaac).
+- 0.3, 2026-10-30, Junior for Isaac: the Builder keeps his concept skin tone and sounds American; Isaac picks the voices from ElevenLabs or a better provider (Isaac).
