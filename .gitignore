@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Generated per episode
+frames/
+stills/
+vo/
+sfx/
+out/
+*.mp4
+*.wav
+*.mp3
+!assets/audio/**/*.wav
+!assets/audio/**/*.mp3
+
+# Render scratch
+golden/_candidate/
+*.log
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,15 +1,17 @@
 ---
-name: dev-claude-reel
-description: Build a short vertical (9:16) cinematic 3D reel of a conversation between a developer and a "Claude" character. Covers the full pipeline - script, ElevenLabs voices, a three.js scene rendered frame by frame in headless Chrome, shots, mix, mp4 - plus QA rules for buggy or weird movement. Characters, set and look are yours to design.
+name: builder-ai-reel
+description: Make an episode of the channel - a short vertical (9:16) low-poly 3D reel of a conversation between The Builder and The AI (our orange cube). Covers script, voices, timeline, the shared three.js scene rendered frame by frame in headless Chrome, shots, mix and mp4, plus QA rules against buggy movement and character drift. Use whenever an episode, script, render or character change is requested in this repo.
 ---
 
-# Dev <-> Claude reel: how to make one
+# Builder <-> AI reel: how to make an episode
 
-You will produce a **vertical video of about 50 seconds (1080x1920, 30 fps, H.264 + AAC)**: a 3D low-poly scene, two characters (a developer and a "Claude" character) who have a short funny conversation, real voices, subtitles, a camera that cuts on the lines, and a mix. The video is rendered **one frame at a time** from a three.js page in headless Chrome, then muxed with ffmpeg.
+Adapted on 2026-10-30 from a third-party skill file ("dev-claude-reel", author not recorded). The mechanics and QA rules are kept; the parts about designing your own characters and branding the AI as Claude are replaced by our own fixed characters.
 
-This file tells you the **mechanics** and the **rules that stop it from looking buggy**. It deliberately does **not** tell you what the characters look like, what the room looks like, or what the story is. Those are yours. If the user gave you a topic, character notes or a reference, use those. Otherwise decide, in a few lines, and go.
+You will produce a **vertical video of about 30-55 seconds (1080x1920, 30 fps, H.264 + AAC)**: our low-poly developer workspace, our two recurring characters (**The Builder** and **The AI**) in a short conversation, real voices, subtitles, a camera that cuts on the lines, and a mix. The video is rendered **one frame at a time** from a three.js page in headless Chrome, then muxed with ffmpeg.
 
-Work in this order and don't skip ahead: **brief -> script -> voices -> timeline -> scene -> stills -> motion check -> music/mix -> full render -> mux -> verify -> deliver.**
+**The characters, the set and the look are not yours to design.** They are fixed in `CHARACTER_BIBLE.md` and built once in `lib/characters/` and `lib/set/`. Every episode reuses them unchanged. Read the bible before writing a script or touching a scene. What you design per episode is the story, the lines, the timing, the shots and the expressions chosen from the bible's tables.
+
+Work in this order and don't skip ahead: **bible -> brief -> script -> voices -> timeline -> scene (episode staging only) -> stills -> motion check -> golden check -> music/mix -> full render -> mux -> verify -> deliver.**
 
 ---
 
@@ -22,33 +24,45 @@ Work in this order and don't skip ahead: **brief -> script -> voices -> timeline
 5. **One video per chat.** The scene file gets big. Keep it split into parts and don't re-read it needlessly. Start a new chat for the next video.
 6. **Don't publish anything.** You deliver an mp4 file. Posting to Instagram/X/etc. is the user's call.
 7. If something in this file conflicts with what the user asks, the user wins. If something is missing (no key, no ffmpeg, no Chrome), say exactly what and offer the closest alternative. Never fake success.
+8. **The characters never change inside an episode.** Never edit `lib/characters/`, `CHARACTER_BIBLE.md`, the voice settings in `config/voices.json` or the files in `golden/` while making an episode. If a story seems to need a character change (a new expression, a new gesture, a costume), stop and propose it to Isaac as a library change: bible first, then code, then new golden frames, all approved by him, with a line in the bible's change log.
+9. **Our AI is not Claude.** It is our own original character with its own name (see the bible). Never name it after, or make it look like, a real AI product or brand. Real tools (Claude Code, ChatGPT and others) may be mentioned by name and used accurately, but the cube never claims to be them or to be endorsed by them.
+10. **Keep the render server private.** The static server binds to `127.0.0.1` only and refuses any path that starts with a dot (`.env`, `.git`). Chrome's debugging port stays on localhost with a throwaway profile.
 
 ## 1. Requirements check (do this in the first minute)
 
 - **Node 22+** (global `fetch` and `WebSocket` are used; no npm packages except three.js).
 - **Chrome or Edge** installed (headless is used). **ffmpeg + ffprobe** on PATH (or at a known path).
-- **three.js**: `npm i three@0.170` in the project folder. It is served from disk through a local static server (no CDN, no network at render time).
-- **ElevenLabs API key**. The free plan works (about 10,000 credits a month, API access, premade voices; no commercial licence, so a paid plan is needed for monetised videos). Budget roughly 1 credit per character of text, and sound-generation calls cost credits too: write the script first, count its characters, keep alternate takes to the key lines only, and cache everything so nothing is generated twice. Use `eleven_v3`; if the API refuses it for this account, fall back to `eleven_multilingual_v2`, **remove the `[audio tags]` from the text**, and tell the user the delivery will be flatter. If the key is missing: say so, finish script + scene + silent test render as far as useful, and ask the user for the key. (Degraded fallback if they insist: OS text-to-speech, word timings estimated from character counts, mouth sync and subtitles will be rougher. Say so honestly.)
+- **three.js**: pinned in `package.json` and installed with `npm ci` from the lockfile. It is served from disk through a local static server (no CDN, no network at render time).
+- **Voices.** Two routes; which one an episode uses is set in `config/voices.json`:
+  - **Prototype (free):** local text-to-speech (Kokoro or Piper; check each voice model's licence before commercial use) plus word timings from Whisper run locally on the generated audio. Delivery is flatter and there are no audio tags; say so.
+  - **Production:** ElevenLabs, below. Use it once a pilot has proved the format and Isaac has approved the paid plan.
+- **ElevenLabs API key** (production route). The free plan works (about 10,000 credits a month, API access, premade voices; no commercial licence, so a paid plan is needed for monetised videos). Budget roughly 1 credit per character of text, and sound-generation calls cost credits too: write the script first, count its characters, keep alternate takes to the key lines only, and cache everything so nothing is generated twice. Use `eleven_v3`; if the API refuses it for this account, fall back to `eleven_multilingual_v2`, **remove the `[audio tags]` from the text**, and tell the user the delivery will be flatter. If the key is missing: say so, finish script + scene + silent test render as far as useful, and ask the user for the key. (Degraded fallback if they insist: OS text-to-speech, word timings estimated from character counts, mouth sync and subtitles will be rougher. Say so honestly.)
 - A GPU. Probe it once (section 3).
 
 ## 2. Project layout
 
-One folder per video, plain files, no build step:
+Shared library once, one folder per episode, plain files, no build step:
 
 ```
-reel/
-  package.json            (three)         
-  film.html               page: <canvas>, subtitle overlay, import map, loads scene.js
-  scene.js                the 3D world + setT(t)  (split into parts if large)
-  timeline.mjs            single source of truth for timing + shots (imported by Node AND the browser)
-  gen-audio.mjs           takes.json -> ElevenLabs voices + ambience (disk-cached)
-  words.mjs               word timings from the alignment json
-  build-film.mjs          voice buses + film.json (envelopes, subtitles)
-  music.mjs  mix.mjs      optional bed + the final mix
-  cdp.mjs                 headless Chrome driver
-  render.mjs              stills | full (chunked, resumable)
-  vo/ sfx/ frames/ stills/
+CHARACTER_BIBLE.md        who the characters are, how they look, move and sound (the source of truth)
+config/voices.json        locked voice ids and settings for both characters
+lib/
+  characters/builder.js   The Builder: geometry, joints, expression and gesture tables (from the bible)
+  characters/ai.js        The AI: geometry, eye states, motion tables (from the bible)
+  set/workspace.js        the developer workspace, lights
+  set/cameras.js          the reusable shot types, written relative to anchors
+  post/                   DOF, bloom, composite shaders
+  film.html  scene.js     page and stateless setT(t); loads the episode's timeline
+tools/
+  cdp.mjs render.mjs check.mjs gen-audio.mjs words.mjs build-film.mjs music.mjs mix.mjs make.mjs
+golden/                   approved reference frames of both characters (drift test)
+episodes/ep001-<slug>/
+  script.md               the lines, with expressions and audio tags
+  timeline.mjs            single source of truth for this episode's timing + shots
+  vo/ sfx/ frames/ stills/ out/   generated, gitignored
 ```
+
+An episode only stages the shared characters (position, expression, gesture, camera). It never redefines them.
 
 `make.mjs` (recommended): a tiny script that runs, in order, `gen-audio -> build-film -> music -> mix`. **Whenever `timeline.mjs` changes, rerun all of it.** Stale stems are the classic silent bug (a stray sound that belongs to an old timing).
 
@@ -186,7 +200,7 @@ body: { text, model_id: "eleven_v3", voice_settings: { stability, similarity_boo
 - Spell numbers as words in the TTS text (`sixty-three`, `one point seven million`). If the subtitle should show digits, give the cue a display override (see 6.2).
 - Voice settings starting points: stability 0.3-0.75, similarity_boost 0.75-0.8, style 0.05-0.7 (style up = more acting, also more drift), `use_speaker_boost: true`. Lower stability + higher style for energetic lines, higher stability + low style for flat/deadpan lines.
 - **Make two or three takes of every line that matters** (the hook, the punchline, any emotional beat) with different tags/settings. You cannot hear them, so choose by **duration, pacing and word timing fit**, keep the alternates on disk, and tell the user which take ids are alternates so they can ask for a swap.
-- Pick **two clearly different voices** (list `GET /v1/voices`, use the labels: gender, age, accent, description, and let the user override). The contrast between the two voices carries the comedy.
+- **The two voices are locked** in `config/voices.json` (voice id, model, base settings per character) and described in the bible. Never pick a new voice for an episode; per-line variation comes only from audio tags and small setting changes within the bible's ranges. The contrast between the two voices carries the comedy. Choosing or changing a voice is a library change (rule 8): audition with `GET /v1/voices`, Isaac picks, then lock it.
 - Cache everything on disk (`vo/<id>.mp3`, `vo/<id>.json` with `{text, alignment}`), never regenerate a cached take, never print the key. Convert each mp3 to mono 44.1 kHz wav: `ffmpeg -nostdin -y -i vo/x.mp3 -ar 44100 -ac 1 vo/x.wav`.
 - Ambience and sfx: `POST https://api.elevenlabs.io/v1/sound-generation` `{text, duration_seconds (<= ~22), prompt_influence: 0.5}` -> mp3 bytes. Generate a room tone (and optionally an outside/city bed). Short one-off foley sounds are better made from this than faked.
 
@@ -217,7 +231,7 @@ const RAW = [ ['g01', 'g01a', 0.10, 2.35, 0.00, {}], ['c01', 'c01a', 0.12, 1.20,
 ### 6.2 Subtitles and mouth data (`build-film.mjs` -> `film.json`)
 
 For every cue (except sfx):
-1. **Bus gain**: take the trimmed segment, measure RMS over samples with `|x| > 0.02`, scale so speech RMS lands at about **-23 dBFS (dev) / -21 dBFS (Claude)**, add a per-cue `gain` (dB) for deliberate loud/quiet lines. Apply an 8 ms fade-in and a 30 ms fade-out (6 ms if the line is hard-cut). Write into one float32 bus **per speaker** (`bus_F.wav`, `bus_A.wav`, ...), at sample `at*44100`.
+1. **Bus gain**: take the trimmed segment, measure RMS over samples with `|x| > 0.02`, scale so speech RMS lands at about **-23 dBFS (Builder) / -21 dBFS (AI)**, add a per-cue `gain` (dB) for deliberate loud/quiet lines. Apply an 8 ms fade-in and a 30 ms fade-out (6 ms if the line is hard-cut). Write into one float32 bus **per speaker** (`bus_F.wav`, `bus_A.wav`, ...), at sample `at*44100`.
 2. **Speech envelope**: 60 values per second, RMS over a 30 ms window around each step, times the cue gain. Per speaker, normalise so the 95th percentile = 1, then `min(1, v^0.8)`. Store `{id, who, t0, t1, env: [...]}`. In the scene, `env(who, t)` linearly interpolates it; `envAvg(who, t, w)` averages it over a window `w`. Use a **short window (~0.06-0.1 s) for a human mouth** and a **long one (~0.3 s) for anything that should move calmly** (see 8.2).
 3. **Subtitles**: take the cue's words (with timings shifted to film time) and **chunk** them: break after a sentence end when the chunk is > 14 chars or the next gap > 0.35 s, break at any gap > 0.5 s, break when the chunk would exceed ~44-54 chars (so it stays on <= 2 lines). A chunk shows from `first word start - 0.03` to `last word end + 0.32` (the last chunk of a cue `+0.42`), clipped so it ends 0.03 s before the next chunk begins; **minimum on-screen time 0.7 s**. The first chunk of the film starts at `t=0`. A cue may carry `sub:` to override the displayed text (digits instead of spelled numbers, a typographic fix) and `nosub:` for lines that need none.
 
@@ -265,10 +279,10 @@ Edit rules:
 
 ## 8. Characters, animation and the buggy-looking things to avoid
 
-The characters, the set, the palette and the props are **yours to design** (ask the user for a one-line description or reference image of each character if they have one; otherwise invent). Constraints that apply no matter what you design:
+The characters, the set and the palette are **fixed** by `CHARACTER_BIBLE.md` and built once in `lib/`. An episode chooses expressions, gestures and states **by name from the bible's tables** and never invents new ones (rule 8). The rules below are what the library was built to, and what any library change must keep:
 
-- Build characters from **primitives in a hierarchy of named joints** (`root`, `pelvis`, `torso`, `head`, `armL/armR`, `legL/legR`, face parts). Pose = setting joint rotations from small key tables, never from physics. Expose their key joints as anchors.
-- The "Claude" character must read as Claude at a glance (colour, shape, behaviour, name) without copying a logo asset. A simple memorable silhouette is better than a detailed one.
+- Characters are built from **primitives in a hierarchy of named joints** (`root`, `pelvis`, `torso`, `head`, `armL/armR`, `legL/legR`, face parts). Pose = setting joint rotations from small key tables, never from physics. Key joints are exposed as anchors.
+- **The AI reads as itself at a glance** at phone size: the orange box, the two square dark eyes, the silhouette in the bible. It must not resemble any real AI product's logo or mascot.
 - Characters must be **readable at phone size**: strong silhouette, high contrast against the background, faces lit (a soft key + rim from behind + a faint fill; a face should never be a black hole).
 - Everything is **low-poly with flat shading or very simple materials**; detail comes from light, DOF and bloom, not texture.
 
@@ -278,7 +292,7 @@ The characters, the set, the palette and the props are **yours to design** (ask 
 2. **Minimalist acting.** Move head, face and camera, plus **one slow looping motion** per character at a time. Don't animate the whole body to sell a line; large simultaneous motion looks like a glitch.
 3. **No laughing, shaking or jittering.** No head shakes faster than ~2 Hz, nothing that oscillates with the voice envelope at full amplitude.
 4. **Calm speech motion.** For a character with a mouth: jaw opening follows `env` through a short window (0.06-0.1 s), clamp the opening, never snap shut. For a character **without a mouth** (a mascot, a block): drive only a **tiny** squash/stretch (~1-2% of scale), eye height and a small head tilt from `envAvg(who, t, 0.3)` (long window), plus a bigger move **only** on 1-3 deliberate punchline words. Raw `env` on position/rotation = jitter. Always smooth.
-5. **Ground every character in every frame.** Seat or feet touch the floor/ledge/chair at all times. If a leg swings, move the seat/pelvis with it. Compute the lowest world Y of the feet/seat each frame (`new THREE.Box3().setFromObject(...)`) and place the root so it sits exactly on the surface (do it in `setT`, after pose, before render). A character **floating above or sinking into the surface, even by a few hundredths of a unit, is the most noticeable bug.**
+5. **Ground every character in every frame.** Seat or feet touch the floor/ledge/chair at all times. If a leg swings, move the seat/pelvis with it. Compute the lowest world Y of the feet/seat each frame (`new THREE.Box3().setFromObject(...)`) and place the root so it sits exactly on the surface (do it in `setT`, after pose, before render). A character **floating above or sinking into the surface, even by a few hundredths of a unit, is the most noticeable bug.** The one deliberate exception is the AI's hover: its height above the desk is the bible's hover height plus the float sine, never anything else. When the AI lands (if the bible allows it), it lands exactly on the surface.
 6. **Clearances are numbers, not eyeballs.** Limbs vs furniture, hands vs keyboard, head vs lamp. Check with Box3 across a sweep of times (every 0.1 s). If a character sits near a surface (keyboard, desk, ledge), give them real clearance (raise them, tilt the arms) rather than letting the geometry intersect on the cut-off frames.
 7. **No coplanar surfaces.** Two faces at the same depth flicker (z-fighting). Offset by >= 0.03 world units, or use `polygonOffset`. Check close-ups: they reveal it.
 8. **Props face the face, hands look like hands.** A phone/laptop/book held by a character: the screen points at the eyes, wrist angle plausible, hand = palm block + 4 wrapped finger blocks + thumb (even low-poly), prop parented to the hand (or placed from the hand each frame), never floating.
@@ -295,6 +309,8 @@ The characters, the set, the palette and the props are **yours to design** (ask 
 4. **Key-table lint**: strictly increasing times in every `key()` table, no NaN from `setT` at any frame (`isFinite` on every anchor), cut times fall on word starts/ends from the cue table.
 5. **Subtitle lint**: every chunk <= 2 lines at 54 px in 880 px (measure with `getBoundingClientRect` for each chunk), min 0.7 s on screen, no overlap.
 6. **Audio lint**: render the mix, analyse for clicks (a sample jump > 0.5 within 1 ms outside speech) and clipping; confirm no stem is older than `timeline.mjs` (compare mtimes in `make.mjs`).
+7. **Golden check (character drift)**: render the fixed poses listed in `golden/README.md` (each character, neutral, front and three-quarter, fixed camera and lights) and compare them pixel by pixel with the approved frames in `golden/`. Any difference above the threshold in that file fails the check. A failure means something changed the characters: find it and undo it. Only Isaac approves new golden frames (rule 8).
+8. **Bible lint**: every expression, gesture, AI state and shot name used in `timeline.mjs` exists in the bible's tables; the AI is never named after a real product in the script or subtitles.
 
 ### 8.3 Stills and contact sheet
 
@@ -304,18 +320,19 @@ The characters, the set, the palette and the props are **yours to design** (ask 
 
 ## 9. Writing the script (best practices, not content)
 
-The format is **a conversation between a developer and a Claude character.** You write the lines yourself (or take them from the user). Our own scripts are not part of this file; write fresh ones.
+The format is **a conversation between The Builder (the dreamer) and The AI (the realist).** Their personalities, voice and dialogue rules are in the bible; every line must sound like the character the bible describes. Isaac leads on what the episode says; you draft at about 75% and he edits. Scripts live in `episodes/<ep>/script.md`, one line per beat, with the speaker, the expression or AI state from the bible, and the audio tag.
 
-1. **Open with "Claude" and a hook.** The first line should name the AI and put a situation, a claim or a confession on the table in one breath. By the end of the first line the viewer knows who is talking to whom and what the tension is.
-2. **Each line answers or escalates the previous one.** The Claude character reacts to what the dev actually said (a literal reading, a dry correction, an unexpected agreement, an observation he didn't want), then the dev pushes back. Think ping-pong, not two monologues.
+1. **Open with a hook.** The first line puts a situation, a claim or a confession on the table in one breath. By the end of the first line the viewer knows who is talking to whom and what the tension is. Use the AI's own name from the bible when a name is needed; never "Claude" or any other real product.
+2. **Each line answers or escalates the previous one.** The AI reacts to what the Builder actually said (a literal reading, a dry correction, an unexpected agreement, an observation he didn't want), then the Builder pushes back. Think ping-pong, not two monologues. The AI genuinely helps underneath the sarcasm.
 3. **Keep it relatable.** Pick moments any developer who works with an AI assistant has lived: late-night debugging, scope creep, tests that pass for the wrong reason, a confident wrong answer, rewriting a thing that worked, shipping, burnout, imposter feelings, naming things, the AI's habits (over-agreeing, over-explaining, over-engineering). Real specifics beat generic jokes. Don't explain the joke.
-4. **Short lines.** Average <= 8 words, nothing over ~15. Total about 60-120 spoken words for about 50 s. Claude's lines are usually shorter than the dev's.
+4. **Short lines.** Average <= 8 words, nothing over ~15. Total about 60-120 spoken words for about 50 s. The AI's lines are usually shorter than the Builder's.
 5. **Establish the two voices in the first 5-8 seconds and keep them consistent.** The contrast (energy vs flat, naive vs precise, emotional vs literal) is the engine of the comedy. Decide each character's persona in one line and stick to it.
 6. **Vary the rhythm.** A series of quick exchanges, then **one held beat** (a 2-3 s silence or a slow close-up), then a snap. The punchline lands after the longest pause or immediately after a setup, never in the middle.
 7. **Escalate in threes** when it is a list: the third item is the one that surprises.
 8. **End on a funny line or a callback**, then **cut**. The last line should reframe the whole exchange or turn the first line around. No sign-off, no moral, no "thanks for watching", no end card.
 9. **Give the performance direction.** Every take gets an audio tag; the contrast between two consecutive takes (flat then bright, small then loud) is part of the joke.
 10. **Read it aloud in your head at speaking pace** and cut anything that does not earn its seconds. If the video is longer than about 55 s, cut a beat, don't speed it up.
+11. **Real claims only.** When an episode mentions a real tool, a result or a number, it must come from an experiment Isaac actually ran. Never invent results or say a tool can do something that wasn't verified.
 
 ---
 
@@ -333,7 +350,7 @@ Keep the sound **simple and clean**; the voices carry the video.
 
 ## 11. Rendering
 
-`render.mjs` modes: `stills <times>`, `full [from] [to]`, both through `cdp.mjs`, serving the project folder from a local static server on `127.0.0.1:0` (no-store cache header) and opening `/film.html`.
+`render.mjs` modes: `stills <times>`, `full [from] [to]`, both through `cdp.mjs`, serving the project folder from a local static server on `127.0.0.1:0` (no-store cache header, dotfile paths refused with 404, see rule 10) and opening `/lib/film.html?ep=<episode folder>`.
 
 - Open **one** browser. Wait for `window.__ready === true` (90 s timeout, dump the console on failure).
 - Per frame: `await api.eval("window.setT(" + (f/30).toFixed(4) + ")")`, then `Page.captureScreenshot {format:'jpeg', quality:92}`, write `frames/f0000.jpg` (zero-padded to 4 digits).
@@ -355,20 +372,21 @@ ffmpeg -nostdin -y -framerate 30 -i frames/f%04d.jpg -i mix.wav -c:v libx264 -cr
   - Loudness: integrated about -14 LUFS, true peak <= -1.5 dBTP.
   - Pull ~12 frames across the film from the **final mp4** (`ffmpeg -ss <t> -i out.mp4 -frames:v 1`) into a contact sheet and look at it once more (compression artifacts, blown-out glow, subtitles).
   - Spot-check a few cut points for audible clicks.
-- **Deliver** to a normal user folder (for example `Videos/<project name>/`), never overwrite an earlier version (use `v2`, `v3`), **open the file in the default player** for the user, and give them a **short report**: title, duration, shot count, what is deliberately choice (voices, tags, takes with alternates), what you would push further, and **honestly** any known flaws you saw. Don't post it anywhere.
+- **Deliver** to `episodes/<ep>/out/` (gitignored) and copy to the user's `Videos/<channel name>/` folder, never overwrite an earlier version (use `v2`, `v3`), **open the file in the default player** for the user, and give them a **short report**: title, duration, shot count, what is deliberately choice (voices, tags, takes with alternates), what you would push further, and **honestly** any known flaws you saw. Don't post it anywhere.
 
 ---
 
 ## 13. Quick checklist (copy this into your plan)
 
 - [ ] Requirements, GPU probe passes (no SwiftShader), key present but never printed.
-- [ ] Brief in 3-5 lines: topic, length, two characters, set, two voices.
-- [ ] Script: Claude + hook first line, ping-pong, relatable, funny last line.
+- [ ] `CHARACTER_BIBLE.md` read; no library change needed (or proposed to Isaac and approved first).
+- [ ] Brief in 3-5 lines: topic, pillar, length, set, the real experiment behind any claims.
+- [ ] Script: hook first line, ping-pong in character, relatable, funny last line; AI uses its own name, never a real product's.
 - [ ] Takes generated (2-3 alternates for key lines), wav + word timings printed.
 - [ ] `timeline.mjs`: cues trimmed, gaps for rhythm, `END_T`, shots with reasons.
 - [ ] `build-film.mjs`: buses, envelopes, subtitle chunks; `make.mjs` runs everything in order.
 - [ ] `scene.js`: stateless `setT`, post chain, anchors, grounding, camera, subtitles.
-- [ ] Stills contact sheet fixed; `check.mjs` (motion, grounding, penetration, lint) clean.
+- [ ] Stills contact sheet fixed; `check.mjs` (motion, grounding, penetration, lint, golden, bible lint) clean.
 - [ ] Mix: levels measured, -14 LUFS, TP <= -1.5, no stale stems.
 - [ ] Full render in foreground chunks, one browser, low priority; all frames > 8 KB.
 - [ ] Mux, verify (ffprobe, frame 1, loudness, final contact sheet), deliver, short honest report.

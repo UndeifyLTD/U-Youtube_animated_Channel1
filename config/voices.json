@@ -1,0 +1,12 @@
+{
+  "_note": "Locked voices for both characters. Never change per episode; see CHARACTER_BIBLE.md section 4 and its change process. null = not picked yet.",
+  "route": "prototype",
+  "builder": {
+    "prototype": { "engine": null, "voice": null },
+    "production": { "voice_id": null, "model_id": "eleven_v3", "stability": null, "similarity_boost": null, "style": null, "use_speaker_boost": true }
+  },
+  "ai": {
+    "prototype": { "engine": null, "voice": null },
+    "production": { "voice_id": null, "model_id": "eleven_v3", "stability": null, "similarity_boost": null, "style": null, "use_speaker_boost": true }
+  }
+}
