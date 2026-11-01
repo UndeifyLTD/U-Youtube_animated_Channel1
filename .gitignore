@@ -26,3 +26,6 @@ golden/_candidate/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Third-party screenwriting skills (quote copyrighted books; reinstall per machine, see .claude/skills/sw-workflow/PROVENANCE.md)
+.claude/skills/sw-*/

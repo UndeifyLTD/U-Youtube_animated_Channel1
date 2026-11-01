@@ -6,6 +6,7 @@ An avatar-led channel of short vertical, low-poly 3D conversations between **The
 - `CHARACTER_BIBLE.md`: the single source of truth for both characters. Read it before any script, scene or character work.
 - `docs/channel-strategy.md`: who we talk to, hook rules, the next step and what we measure. Read it before writing a script.
 - `.claude/skills/builder-ai-reel/SKILL.md`: how an episode gets made (script, voices, timeline, render, checks, mix). Use it for any episode or render work.
+- Punch-up skills `sw-sitcom-comedy`, `sw-dialogue` and `sw-character-conflict`: comedy and dialogue craft from jtydhr88/screenwriting-skills (MIT, commit `51115f1`, safety-checked 2026-10-30). They're gitignored because they quote copyrighted books, so install them per machine from that commit, along with `sw-workflow/terms.md`. The skill bodies are in Chinese, but they answer in the language you ask in.
 
 ## Rules
 - **The characters never change inside an episode.** Do not edit `lib/characters/`, `CHARACTER_BIBLE.md`, `config/voices.json` or `golden/` while working on an episode. A character change goes through the bible's change process, with Isaac's approval.

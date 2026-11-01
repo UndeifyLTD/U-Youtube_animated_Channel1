@@ -1,6 +1,6 @@
 # Character Bible
 
-**Version 0.3, draft, not locked.** Isaac locks it. Until then, nothing here is final.
+**Version 0.4, draft, not locked.** Isaac locks it. Until then, nothing here is final.
 
 This file is the single source of truth for who The Builder and The AI are: how they look, move, sound and behave. Every episode uses these characters unchanged.
 
@@ -51,6 +51,8 @@ Ambitious, curious, creative, excited about technology and AI tools, keen to bui
 
 He is never stupid or the butt of every joke. His ambition is likeable, and he wins sometimes.
 
+**How he's funny (his only two comedic modes):** exaggerated response (huge reactions to small things) and space-shot point of view (wild leaps: "a unicorn, this weekend").
+
 ### 2.3 Expression library
 
 Ten expressions, chosen by name in scripts. Five come straight from the concept sheet `builder-expressions-1.jpg`; the other five are specified here and need concept images (see section 7).
@@ -96,6 +98,8 @@ He is seated at the desk in the main set, so normally only his upper body acts. 
 ### 3.2 Personality
 
 Intelligent, calm, logical, analytical, helpful, slightly sarcastic, occasionally brutally honest, naturally funny, supportive underneath the dry humour.
+
+**How it's funny (its only two comedic modes, plus one move):** understated response (a flat reaction to something huge) and pulls-no-punches (the blunt truth, calmly). Its signature move is answering exactly what was asked ("Can we build a SaaS this weekend?" / "Technically, yes." ... "I didn't say it would work.").
 
 Its comedy comes from calm delivery and sharp observations. It is never cruel, never an overexcited cartoon robot, and it never claims to be made or endorsed by Anthropic (see section 1).
 
@@ -193,3 +197,4 @@ Never change a character to suit one episode.
 - 0.1, 2026-10-30, Junior for Isaac: first draft from the brief and the two concept images.
 - 0.2, 2026-10-30, Junior for Isaac: the AI is named Junior and runs on Claude in the story (Isaac); arms and legs kept as in the concept (Isaac).
 - 0.3, 2026-10-30, Junior for Isaac: the Builder keeps his concept skin tone and sounds American; Isaac picks the voices from ElevenLabs or a better provider (Isaac).
+- 0.4, 2026-10-30, Junior for Isaac: each character's comedic modes added (sections 2.2 and 3.2), so jokes stay in character; awaiting Isaac's review.

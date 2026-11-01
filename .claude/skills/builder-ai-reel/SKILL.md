@@ -332,6 +332,7 @@ The format is **a conversation between The Builder (the dreamer) and The AI (the
 8. **End on a funny line or a callback**, then **cut**. The last line should reframe the whole exchange or turn the first line around. No sign-off, no moral, no "thanks for watching", no end card.
 9. **Give the performance direction.** Every take gets an audio tag; the contrast between two consecutive takes (flat then bright, small then loud) is part of the joke.
 10. **Read it aloud in your head at speaking pace** and cut anything that does not earn its seconds. If the video is longer than about 55 s, cut a beat, don't speed it up.
+12. **Punch-up pass before Isaac sees a draft.** If the `sw-sitcom-comedy` and `sw-dialogue` skills are installed, run the script through the joke mechanics (section 3: a setup with a development beat, the punch word last, no more than two toppers, callbacks, literal jokes) and the diagnostic checklist (section 12, joke and tone layers). Each character keeps their own one or two comedic nuances from the bible: Junior uses understated response and pulls-no-punches; the Builder uses exaggerated response and space-shot point of view. Cover the names, and you should still be able to tell who's speaking.
 11. **Real claims only.** When an episode mentions a real tool, a result or a number, it must come from an experiment Isaac actually ran. Never invent results or say a tool can do something that wasn't verified.
 
 ---
