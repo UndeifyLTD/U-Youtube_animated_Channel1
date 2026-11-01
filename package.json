@@ -1,0 +1,11 @@
+{
+  "name": "undeify-youtube-channel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Builder <-> Junior animated reel pipeline (three.js, headless Chrome, ffmpeg).",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}
