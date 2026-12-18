@@ -15,7 +15,7 @@ A reusable studio for short cinematic explainer videos. Scenes are built live in
 - **This repo is public.** Nothing private goes in it. Outside assets need a line in `shared-assets/LICENSES.md`, with a licence that allows redistribution.
 - **Secrets** (for example `ELEVENLABS_API_KEY`) live in `.env`, which is gitignored and never served, printed or logged. `.env.example` lists the names only.
 - **Generated files stay out of Git:** `renders/`, `node_modules/` and all video files. Reference media too; only notes go in `references/`.
-- **Never publish or upload** anything. Delivery is an mp4 file; posting is Isaac's call.
+- **Never publish or upload** anything. Delivery is an MP4, plus a ProRes `.mov` master for final renders; posting is Isaac's call.
 - **One render at a time.** The graphics card has 6 GB of memory.
 
 ## The Builder and Junior

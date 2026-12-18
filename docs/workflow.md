@@ -5,7 +5,7 @@
 3. **Build each scene live in Blender** through MCP, and save it as `projects/<name>/scenes/<id>.blend`.
 4. **Approve stills.** `stills <name>`. Isaac approves them before any full render.
 5. **Preview.** `render <name>`, then `assemble <name>`. Check timing and movement.
-6. **Final.** The same two commands with `--quality final`. Read the report beside the MP4.
+6. **Final.** The same two commands with `--quality final`. This makes two files from the same frames: a ProRes `.mov` master for YouTube (about 1.6 GB a minute at 1080p) and an MP4 for Instagram, TikTok and quick viewing. Read the report beside them.
 
 ## Scene rules
 

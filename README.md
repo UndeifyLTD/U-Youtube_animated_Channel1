@@ -21,7 +21,7 @@ node studio/cli.mjs new desert-water        # creates projects/desert-water
 node studio/cli.mjs validate desert-water   # checks the storyboard, prints exact frames
 node studio/cli.mjs stills desert-water     # one finished frame per scene, for approval
 node studio/cli.mjs render desert-water     # half-size preview; add --quality final
-node studio/cli.mjs assemble desert-water   # MP4 and a report in projects/desert-water/renders
+node studio/cli.mjs assemble desert-water   # MP4 and a report in projects/desert-water/renders; final also makes a ProRes .mov
 ```
 
 If a render stops for any reason, run the same command again: it keeps the good frames and replaces missing or damaged ones. See [docs/workflow.md](docs/workflow.md) for the full process.

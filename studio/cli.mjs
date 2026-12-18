@@ -16,7 +16,8 @@ const HELP = `Usage: node studio/cli.mjs <command>
   render <project> [--scene id] [--quality preview|final]
                                  render missing or damaged frames (default: preview)
   assemble <project> [--quality preview|final]
-                                 join the frames into an MP4 and check it
+                                 join the frames into an MP4 and check it; final quality
+                                 also makes a ProRes .mov master
 `;
 
 const pick = (plan, id) => {
@@ -28,8 +29,9 @@ const pick = (plan, id) => {
 
 function nextVersion(dir, name, quality) {
   let v = 1;
-  while (fs.existsSync(path.join(dir, `${name}-${quality}-v${v}.mp4`))) v++;
-  return path.join(dir, `${name}-${quality}-v${v}.mp4`);
+  const base = () => path.join(dir, `${name}-${quality}-v${v}`);
+  while (['.mp4', '.mov'].some((ext) => fs.existsSync(base() + ext))) v++;
+  return base();
 }
 
 const commands = {
@@ -70,13 +72,17 @@ const commands = {
       frames[s.id] = set.dir;
     }
     const dir = path.join(project.dir, 'renders');
-    const out = nextVersion(dir, project.name, quality);
-    const report = assemble({ plan: project.plan, frames, width: size.width, height: size.height, out, workDir: dir });
+    const base = nextVersion(dir, project.name, quality);
+    const out = `${base}.mp4`;
+    const master = quality === 'final' ? `${base}.mov` : undefined;
+    const report = assemble({ plan: project.plan, frames, width: size.width, height: size.height, out, master, workDir: dir });
     const commit = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: project.dir, encoding: 'utf8' }).stdout?.trim() || null;
-    fs.writeFileSync(out.replace(/mp4$/, 'json'), JSON.stringify({ ...report, commit, sceneFrames: frames }, null, 2));
+    fs.writeFileSync(`${base}.json`, JSON.stringify({ ...report, commit, sceneFrames: frames }, null, 2));
     console.log(`${out}\n${report.frames} frames, ${report.width}x${report.height}`);
-    for (const w of report.warnings) console.log(`  note: ${w}`);
-    if (report.problems.length) throw new StudioError(`The video failed its checks:\n${report.problems.map((p) => `  - ${p}`).join('\n')}`);
+    if (master) console.log(`${master}\n${report.master.frames} frames, ${report.master.width}x${report.master.height}, ProRes master`);
+    for (const w of new Set([...report.warnings, ...(report.master?.warnings ?? [])])) console.log(`  note: ${w}`);
+    const problems = [...report.problems.map((p) => `MP4 ${p}`), ...(report.master?.problems ?? []).map((p) => `ProRes master ${p}`)];
+    if (problems.length) throw new StudioError(`The video failed its checks:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
   },
 };
 
