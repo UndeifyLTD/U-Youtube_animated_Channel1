@@ -1,0 +1,9 @@
+# Each scene is built live in Blender and saved as scenes/<id>.blend.
+# Its first frame is 1001. "node studio/cli.mjs validate <project>" prints the exact frames,
+# including the spare ones a transition needs.
+# Still to come: the map and infographic scenes.
+scenes:
+  - id: desert
+    duration: 3
+    engine: eevee
+    notes: Low sun over empty dunes. The camera drifts forward along a lit crest.
