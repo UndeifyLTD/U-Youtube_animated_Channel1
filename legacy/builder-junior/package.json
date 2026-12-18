@@ -4,8 +4,13 @@
   "private": true,
   "type": "module",
   "description": "Builder <-> Junior animated reel pipeline (three.js, headless Chrome, ffmpeg).",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "three": "0.187.0"
+  },
+  "devDependencies": {
+    "kokoro-js": "^1.2.1"
   }
 }
