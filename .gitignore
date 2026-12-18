@@ -15,11 +15,29 @@ out/
 *.mp4
 *.wav
 *.mp3
-!assets/audio/**/*.wav
-!assets/audio/**/*.mp3
+*.webm
+*.mov
+*.mkv
+*.avi
+*.exr
+*.f32
+renders/
+!shared-assets/audio/**/*.wav
+!shared-assets/audio/**/*.mp3
+
+# Blender backups and autosaves (.blend itself is tracked, through Git LFS)
+*.blend[0-9]
+*.blend[0-9][0-9]
+*.blend@
+
+# Visual references belong to other people: notes only, never media
+references/**
+!references/
+!references/**/
+!references/**/*.md
 
 # Render scratch
-golden/_candidate/
+**/golden/_candidate/
 *.log
 
 # OS and editor
