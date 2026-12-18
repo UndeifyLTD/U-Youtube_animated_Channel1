@@ -9,6 +9,12 @@ The project is moving from a two-character low-poly channel to a reusable cinema
 > - **Proposed, not yet approved:** the `.blend` is the master copy and is stored in Git LFS. One small script remains for final renders and checks, so renders can resume.
 > - **Setup:** `.mcp.json` runs `mcp-for-blender` 2.6.7 through `uvx`, with telemetry off and safe mode on. It needs the MCP for Blender add-on running in an open Blender.
 
+> **Update, phases 2 and 3 built, 2026-12-18.** Paths in sections 1-13 describe the repo before the move to `legacy/builder-junior/`. Differences from the proposal below:
+> - **No scene-building package.** Scenes are built live, so `studio/blender/` only renders and checks the graphics card. The Python ports of `util.js` and the camera presets were dropped for the same reason.
+> - **No hand-edit protection needed.** The studio never writes a `.blend`.
+> - **`.blend` files are the master copy, in Git LFS.** This replaces decision 3.
+> - **Correction:** the repository is public, which this audit did not mention.
+
 ## Summary
 
 1. **The repo can't make a video today.** It holds a character library, a set, a camera module, a preview page and a GPU benchmark. The skill file describes a full pipeline that isn't here.

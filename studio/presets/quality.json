@@ -1,0 +1,4 @@
+{
+  "preview": { "percent": 50, "eevee": 16, "cycles": 32 },
+  "final": { "percent": 100, "eevee": 64, "cycles": 256 }
+}

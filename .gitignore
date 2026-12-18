@@ -22,8 +22,8 @@ out/
 *.exr
 *.f32
 renders/
-!assets/audio/**/*.wav
-!assets/audio/**/*.mp3
+!shared-assets/audio/**/*.wav
+!shared-assets/audio/**/*.mp3
 
 # Blender backups and autosaves (.blend itself is tracked, through Git LFS)
 *.blend[0-9]
