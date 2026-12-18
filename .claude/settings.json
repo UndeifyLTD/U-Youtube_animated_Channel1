@@ -1,0 +1,11 @@
+{
+  "enabledPlugins": {
+    "playwright@anthropic-plugin-directory": true,
+    "remotion@anthropic-plugin-directory": true,
+    "social-media-skills@anthropic-plugin-directory": true,
+    "watch-video@anthropic-plugin-directory": true,
+    "context7@anthropic-plugin-directory": true,
+    "image-generation@anthropic-plugin-directory": true,
+    "claude-code-setup@anthropic-plugin-directory": true
+  }
+}
