@@ -1,6 +1,6 @@
 # Undeify video studio
 
-Makes short cinematic explainer videos. Scenes are built live in Blender, then rendered, joined, captioned and checked from a storyboard file.
+Makes short cinematic explainer videos. Each show has its own folder in `projects/`, with its episodes inside. Scenes are built live in Blender, then rendered, joined, captioned and checked from a storyboard file.
 
 ## Set up
 
@@ -17,14 +17,17 @@ If Blender isn't in its usual Windows folder, set the `BLENDER` environment vari
 ## Make a video
 
 ```sh
-node studio/cli.mjs new desert-water        # creates projects/desert-water
-node studio/cli.mjs validate desert-water   # checks the storyboard, prints exact frames
-node studio/cli.mjs stills desert-water     # one finished frame per scene, for approval
-node studio/cli.mjs render desert-water     # half-size preview; add --quality final
-node studio/cli.mjs assemble desert-water   # MP4 and a report in projects/desert-water/renders; final also makes a ProRes .mov
+node studio/cli.mjs new-show my-show                  # creates projects/my-show
+node studio/cli.mjs new-episode my-show/first-idea    # creates episodes/001-first-idea inside it
+node studio/cli.mjs validate my-show/001-first-idea   # checks the storyboard, prints exact frames
+node studio/cli.mjs stills my-show/001-first-idea     # one finished frame per scene, for approval
+node studio/cli.mjs render my-show/001-first-idea     # half-size preview; add --quality final
+node studio/cli.mjs assemble my-show/001-first-idea   # MP4 and a report in its renders folder; final also makes a ProRes .mov
 ```
 
-If a render stops for any reason, run the same command again: it keeps the good frames and replaces missing or damaged ones. See [docs/workflow.md](docs/workflow.md) for the full process.
+To split an episode into parts, run `node studio/cli.mjs new-part my-show/001-first-idea`. Its existing video becomes `part-1`; then use `my-show/001-first-idea/part-2` in the commands above.
+
+If a render stops for any reason, run the same command again: it keeps the good frames and replaces missing or damaged ones. See [docs/workflow.md](docs/workflow.md) for the folder layout and the full process, and [docs/blender-recipes.md](docs/blender-recipes.md) for settings that worked.
 
 ## Test
 

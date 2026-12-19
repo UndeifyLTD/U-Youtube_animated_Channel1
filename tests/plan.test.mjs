@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildPlan, FIRST_FRAME } from '../studio/core/plan.mjs';
 
-const project = () => ({ title: 'T', format: '9:16', fps: 30 });
+const video = () => ({ title: 'T', format: '9:16', fps: 30 });
 const board = () => ({
   scenes: [
     { id: 'desert', duration: 4, transition: { type: 'smoothup', duration: 0.4 } },
@@ -14,7 +14,7 @@ const board = () => ({
 const errors = (p, b) => buildPlan(p, b).errors.join('\n');
 
 test('a valid storyboard gives exact frame counts', () => {
-  const { plan, errors } = buildPlan(project(), board());
+  const { plan, errors } = buildPlan(video(), board());
   assert.deepEqual(errors, []);
   assert.deepEqual([plan.width, plan.height, plan.totalFrames], [1080, 1920, 270]);
   assert.deepEqual(plan.scenes.map((s) => [s.id, s.frames, s.headFrames, s.tailFrames]),
@@ -30,8 +30,8 @@ test('every problem is reported at once, with its location', () => {
   b.scenes[1].id = 'desert';
   b.scenes[2].duration = -1;
   b.scenes[0].transition.type = 'explode';
-  const e = errors({ ...project(), format: '4:3' }, b);
-  assert.match(e, /project\.yaml: format/);
+  const e = errors({ ...video(), format: '4:3' }, b);
+  assert.match(e, /video\.yaml: format/);
   assert.match(e, /scenes\[1\]\.id "desert" is used twice/);
   assert.match(e, /scenes\[2\]\.duration/);
   assert.match(e, /scenes\[0\]\.transition\.type/);
@@ -50,12 +50,12 @@ for (const [name, change, want] of [
   test(`rejects ${name}`, () => {
     const b = board();
     change(b);
-    assert.match(errors(project(), b), want);
+    assert.match(errors(video(), b), want);
   });
 }
 
 test('survives files that are empty or the wrong shape', () => {
   assert.ok(buildPlan(null, null).errors.length);
   assert.ok(buildPlan([], 'text').errors.length);
-  assert.ok(buildPlan(project(), { scenes: [null] }).errors.length);
+  assert.ok(buildPlan(video(), { scenes: [null] }).errors.length);
 });

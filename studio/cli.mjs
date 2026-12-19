@@ -2,22 +2,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
-import { createProject, loadProject, StudioError } from './core/project.mjs';
+import { createEpisode, createPart, createShow, loadVideo, StudioError } from './core/shows.mjs';
 import { checkGpu, frameSet, renderScene, sceneFrames } from './blender/blender.mjs';
 import { findBadFrames, framePath } from './core/frames.mjs';
 import { assemble } from './ffmpeg/assemble.mjs';
 
 const HELP = `Usage: node studio/cli.mjs <command>
 
-  new <name>                     start a project from the template
-  validate <project>             check project.yaml and storyboard.yaml
+  new-show <show>                start a show in projects/
+  new-episode <show>/<name>      add the next numbered episode to a show
+  new-part <show>/<episode>      add a part; the first time, the existing video becomes part-1
+
+  validate <video>               check video.yaml and storyboard.yaml
   gpu                            show the graphics hardware Blender can use
-  stills <project> [--scene id]  one full-quality frame from the middle of each scene
-  render <project> [--scene id] [--quality preview|final]
+  stills <video> [--scene id]    one full-quality frame from the middle of each scene
+  render <video> [--scene id] [--quality preview|final]
                                  render missing or damaged frames (default: preview)
-  assemble <project> [--quality preview|final]
+  assemble <video> [--quality preview|final]
                                  join the frames into an MP4 and check it; final quality
                                  also makes a ProRes .mov master
+
+  <video> is <show>/<episode>, or <show>/<episode>/part-2 when the episode has parts.
 `;
 
 const pick = (plan, id) => {
@@ -34,10 +39,18 @@ function nextVersion(dir, name, quality) {
   return base();
 }
 
+const pair = (target) => {
+  const bits = target?.split(/[\\/]/) ?? [];
+  if (bits.length !== 2) throw new StudioError('Give the show and the episode, such as "my-show/first-idea".');
+  return bits;
+};
+
 const commands = {
-  new(target) { console.log(`Created ${createProject(target)}`); },
+  'new-show'(target) { console.log(`Created ${createShow(target)}`); },
+  'new-episode'(target) { console.log(`Created ${createEpisode(...pair(target))}`); },
+  'new-part'(target) { console.log(`Created ${createPart(...pair(target))}`); },
   validate(target) {
-    const { plan } = loadProject(target);
+    const { plan } = loadVideo(target);
     console.log(`Valid: ${plan.width}x${plan.height}, ${plan.fps} fps, ${(plan.totalFrames / plan.fps).toFixed(2)} s`);
     for (const s of plan.scenes) console.log(`  ${s.id}: ${+(s.frames / plan.fps).toFixed(3)} s, ${s.engine}, Blender frames ${s.firstFrame}-${s.lastFrame}${s.transition ? `, then ${s.transition.type}` : ''}`);
   },
@@ -47,36 +60,36 @@ const commands = {
     if (!g.optix.length) throw new StudioError('No OptiX card: Cycles scenes cannot render on this computer.');
   },
   async stills(target, { scene }) {
-    const project = loadProject(target);
+    const video = loadVideo(target);
     const files = [];
-    for (const s of pick(project.plan, scene)) {
+    for (const s of pick(video.plan, scene)) {
       const frame = sceneFrames(s)[s.headFrames + Math.floor(s.frames / 2)];
-      const { dir } = await renderScene(project, s, 'final', [frame]);
+      const { dir } = await renderScene(video, s, 'final', [frame]);
       files.push(framePath(dir, frame));
     }
     console.log(files.join('\n'));
   },
   async render(target, { scene, quality }) {
-    const project = loadProject(target);
-    for (const s of pick(project.plan, scene)) await renderScene(project, s, quality);
+    const video = loadVideo(target);
+    for (const s of pick(video.plan, scene)) await renderScene(video, s, quality);
   },
   assemble(target, { quality }) {
-    const project = loadProject(target);
+    const video = loadVideo(target);
     const frames = {};
     let size;
-    for (const s of project.plan.scenes) {
-      const set = frameSet(project, s, quality);
+    for (const s of video.plan.scenes) {
+      const set = frameSet(video, s, quality);
       size = set.settings;
       const bad = findBadFrames(set.dir, sceneFrames(s), size.width, size.height);
       if (bad.length) throw new StudioError(`Scene "${s.id}" has ${bad.length} missing or damaged frame(s). Run: node studio/cli.mjs render ${target} --quality ${quality}`);
       frames[s.id] = set.dir;
     }
-    const dir = path.join(project.dir, 'renders');
-    const base = nextVersion(dir, project.name, quality);
+    const dir = path.join(video.dir, 'renders');
+    const base = nextVersion(dir, video.name, quality);
     const out = `${base}.mp4`;
     const master = quality === 'final' ? `${base}.mov` : undefined;
-    const report = assemble({ plan: project.plan, frames, width: size.width, height: size.height, out, master, workDir: dir });
-    const commit = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: project.dir, encoding: 'utf8' }).stdout?.trim() || null;
+    const report = assemble({ plan: video.plan, frames, width: size.width, height: size.height, out, master, workDir: dir });
+    const commit = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: video.dir, encoding: 'utf8' }).stdout?.trim() || null;
     fs.writeFileSync(`${base}.json`, JSON.stringify({ ...report, commit, sceneFrames: frames }, null, 2));
     console.log(`${out}\n${report.frames} frames, ${report.width}x${report.height}`);
     if (master) console.log(`${master}\n${report.master.frames} frames, ${report.master.width}x${report.master.height}, ProRes master`);

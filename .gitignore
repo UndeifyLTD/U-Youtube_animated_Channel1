@@ -31,10 +31,10 @@ renders/
 *.blend@
 
 # Visual references belong to other people: notes only, never media
-references/**
-!references/
-!references/**/
-!references/**/*.md
+**/references/**
+!**/references/**/
+!**/references/**/*.md
+!**/references/**/.gitkeep
 
 # Render scratch
 **/golden/_candidate/

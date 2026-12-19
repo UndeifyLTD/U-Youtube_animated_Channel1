@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { StudioError } from '../core/project.mjs';
+import { StudioError } from '../core/shows.mjs';
 import { findBadFrames } from '../core/frames.mjs';
 
 const HERE = import.meta.dirname;
@@ -74,28 +74,28 @@ export async function checkGpu() {
 
 // Frames live in a folder named after everything that affects them. Change the .blend or the
 // settings and a new folder is used; run the same render again and it resumes.
-export function frameSet(project, scene, quality) {
-  const blend = path.join(project.dir, 'scenes', `${scene.id}.blend`);
+export function frameSet(video, scene, quality) {
+  const blend = path.join(video.dir, 'scenes', `${scene.id}.blend`);
   if (!fs.existsSync(blend)) throw new StudioError(`Scene "${scene.id}" has no file yet. Build it in Blender and save it as ${blend}`);
   const bytes = fs.readFileSync(blend);
   if (bytes.toString('latin1', 0, 40).startsWith('version https://git-lfs')) throw new StudioError(`${blend} is only a Git LFS placeholder. Run "git lfs pull".`);
   const q = QUALITY[quality];
   const settings = {
-    width: Math.round(project.plan.width * q.percent / 100),
-    height: Math.round(project.plan.height * q.percent / 100),
-    fps: project.plan.fps,
+    width: Math.round(video.plan.width * q.percent / 100),
+    height: Math.round(video.plan.height * q.percent / 100),
+    fps: video.plan.fps,
     engine: scene.engine,
     samples: q[scene.engine],
   };
   const hash = crypto.createHash('sha256').update(bytes).update(JSON.stringify(settings))
     .update(fs.readFileSync(path.join(HERE, 'render.py'))).digest('hex').slice(0, 12);
-  return { blend, settings, dir: path.join(project.dir, 'renders', quality, scene.id, hash) };
+  return { blend, settings, dir: path.join(video.dir, 'renders', quality, scene.id, hash) };
 }
 
 export const sceneFrames = (s) => Array.from({ length: s.lastFrame - s.firstFrame + 1 }, (_, i) => s.firstFrame + i);
 
-export async function renderScene(project, scene, quality, frames = sceneFrames(scene), say = console.log) {
-  const set = frameSet(project, scene, quality);
+export async function renderScene(video, scene, quality, frames = sceneFrames(scene), say = console.log) {
+  const set = frameSet(video, scene, quality);
   const { width, height } = set.settings;
   fs.mkdirSync(set.dir, { recursive: true });
   const release = takeLock();

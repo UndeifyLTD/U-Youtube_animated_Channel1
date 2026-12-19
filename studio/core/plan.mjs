@@ -1,4 +1,4 @@
-// Turns project.yaml + storyboard.yaml (already parsed) into an exact, frame-based plan.
+// Turns video.yaml + storyboard.yaml (already parsed) into an exact, frame-based plan.
 // Collects every problem instead of stopping at the first.
 import fs from 'node:fs';
 
@@ -14,25 +14,25 @@ export const ID = /^[a-z0-9][a-z0-9-]{0,62}$/;
 const isMap = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 
-export function buildPlan(project, storyboard) {
+export function buildPlan(video, storyboard) {
   const errors = [];
   const bad = (where, why) => errors.push(`${where} ${why}`);
   const keys = (obj, allowed, where) => {
     for (const k of Object.keys(obj)) if (!allowed.includes(k)) bad(`${where}:`, `unknown key "${k}" (allowed: ${allowed.join(', ')})`);
   };
 
-  if (!isMap(project)) { bad('project.yaml:', 'must be a list of settings (key: value)'); project = {}; }
+  if (!isMap(video)) { bad('video.yaml:', 'must be a list of settings (key: value)'); video = {}; }
   if (!isMap(storyboard)) { bad('storyboard.yaml:', 'must contain "scenes:"'); storyboard = {}; }
-  keys(project, ['title', 'format', 'fps', 'narration'], 'project.yaml');
+  keys(video, ['title', 'format', 'fps', 'narration'], 'video.yaml');
   keys(storyboard, ['scenes', 'captions'], 'storyboard.yaml');
 
-  if (typeof project.title !== 'string' || !project.title.trim()) bad('project.yaml: title', 'is required');
-  const size = Object.hasOwn(FORMATS, String(project.format)) ? FORMATS[project.format] : null;
-  if (!size) bad('project.yaml: format', `must be one of ${Object.keys(FORMATS).map((f) => `"${f}"`).join(', ')}`);
-  const fpsOk = [24, 25, 30, 60].includes(project.fps);
-  if (!fpsOk) bad('project.yaml: fps', 'must be 24, 25, 30 or 60');
-  const fps = fpsOk ? project.fps : 30;
-  if (project.narration !== undefined && typeof project.narration !== 'string') bad('project.yaml: narration', 'must be a file path');
+  if (typeof video.title !== 'string' || !video.title.trim()) bad('video.yaml: title', 'is required');
+  const size = Object.hasOwn(FORMATS, String(video.format)) ? FORMATS[video.format] : null;
+  if (!size) bad('video.yaml: format', `must be one of ${Object.keys(FORMATS).map((f) => `"${f}"`).join(', ')}`);
+  const fpsOk = [24, 25, 30, 60].includes(video.fps);
+  if (!fpsOk) bad('video.yaml: fps', 'must be 24, 25, 30 or 60');
+  const fps = fpsOk ? video.fps : 30;
+  if (video.narration !== undefined && typeof video.narration !== 'string') bad('video.yaml: narration', 'must be a file path');
 
   const frames = (seconds, where) => {
     if (!isNum(seconds) || seconds <= 0) { bad(where, 'must be a number of seconds above 0'); return null; }
@@ -106,6 +106,6 @@ export function buildPlan(project, storyboard) {
   if (errors.length) return { plan: null, errors };
   return {
     errors,
-    plan: { title: project.title.trim(), width: size[0], height: size[1], fps, narration: project.narration ?? null, totalFrames: cursor, scenes, captions },
+    plan: { title: video.title.trim(), width: size[0], height: size[1], fps, narration: video.narration ?? null, totalFrames: cursor, scenes, captions },
   };
 }

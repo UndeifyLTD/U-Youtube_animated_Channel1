@@ -1,5 +1,5 @@
 # Each scene is built live in Blender and saved as scenes/<id>.blend.
-# Its first frame is 1001. "node studio/cli.mjs validate <project>" prints the exact frames,
+# Its first frame is 1001. "node studio/cli.mjs validate <video>" prints the exact frames,
 # including the spare ones a transition needs.
 scenes:
   - id: opening

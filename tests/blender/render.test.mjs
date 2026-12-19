@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
-import { createProject, loadProject } from '../../studio/core/project.mjs';
+import { createEpisode, createShow, loadVideo } from '../../studio/core/shows.mjs';
 import { findBlender, frameSet, renderScene, sceneFrames } from '../../studio/blender/blender.mjs';
 import { findBadFrames, framePath } from '../../studio/core/frames.mjs';
 
@@ -14,13 +14,14 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-blender-'));
 test.after(() => fs.rmSync(root, { recursive: true, force: true }));
 const quiet = () => {};
 
-const dir = createProject('tiny', root);
+createShow('show', root);
+const dir = createEpisode('show', 'tiny', root);
 fs.writeFileSync(path.join(dir, 'storyboard.yaml'), `
 scenes:
   - { id: one, duration: 0.5, transition: { type: fade, duration: 0.2 } }
   - { id: two, duration: 0.2, engine: cycles }
 `);
-const bad = createProject('bad', root);
+const bad = createEpisode('show', 'bad', root);
 fs.writeFileSync(path.join(bad, 'storyboard.yaml'), 'scenes:\n  - { id: slow, duration: 0.2 }\n  - { id: blind, duration: 0.2 }\n  - { id: absent, duration: 0.2 }\n');
 
 // A cube turning in front of the default camera. The trap script must never run.
@@ -52,11 +53,11 @@ const scenes = [[dir, 'one'], [dir, 'two'], [bad, 'slow'], [bad, 'blind']].map((
 const made = spawnSync(findBlender(), ['--factory-startup', '-b', '-P', make, '--', ...scenes], { encoding: 'utf8' });
 for (const f of scenes) assert.ok(fs.existsSync(f), made.stdout + made.stderr);
 
-const project = loadProject(dir);
-const [one, two] = project.plan.scenes;
+const video = loadVideo(dir);
+const [one, two] = video.plan.scenes;
 
 test('an interrupted render resumes, and a damaged frame is replaced', async () => {
-  const set = frameSet(project, one, 'preview');
+  const set = frameSet(video, one, 'preview');
   const { width, height } = set.settings;
   const all = sceneFrames(one);
   const bad = () => findBadFrames(set.dir, all, width, height).map((b) => b.frame);
@@ -72,7 +73,7 @@ test('an interrupted render resumes, and a damaged frame is replaced', async () 
 
   const kept = framePath(set.dir, all[0]);
   const before = fs.statSync(kept).mtimeMs;
-  const resumed = await renderScene(project, one, 'preview', undefined, quiet);
+  const resumed = await renderScene(video, one, 'preview', undefined, quiet);
   assert.deepEqual(resumed.rendered, left);
   assert.equal(fs.statSync(kept).mtimeMs, before, 'finished frames are not rendered again');
   assert.deepEqual(bad(), []);
@@ -81,21 +82,21 @@ test('an interrupted render resumes, and a damaged frame is replaced', async () 
   const bytes = fs.readFileSync(victim);
   bytes[Math.floor(bytes.length / 2)] ^= 0xff;
   fs.writeFileSync(victim, bytes);
-  assert.deepEqual((await renderScene(project, one, 'preview', undefined, quiet)).rendered, [all[5]]);
+  assert.deepEqual((await renderScene(video, one, 'preview', undefined, quiet)).rendered, [all[5]]);
   assert.deepEqual(bad(), []);
   assert.equal(fs.existsSync(trap), false, 'scripts inside the .blend must not run');
 });
 
 test('cycles renders on the graphics card and the video assembles to plan', async () => {
-  await renderScene(project, two, 'preview', undefined, quiet);
+  await renderScene(video, two, 'preview', undefined, quiet);
   const r = spawnSync(process.execPath, [cli, 'assemble', dir], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /tiny-preview-v1\.mp4\r?\n21 frames, 540x960/);
+  assert.match(r.stdout, /001-tiny-preview-v1\.mp4\r?\n21 frames, 540x960/);
 });
 
 test('scene mistakes stop the render with a clear reason', async () => {
-  const p = loadProject(bad);
-  await assert.rejects(renderScene(p, p.plan.scenes[0], 'preview', undefined, quiet), /24 fps but the project is 30/);
+  const p = loadVideo(bad);
+  await assert.rejects(renderScene(p, p.plan.scenes[0], 'preview', undefined, quiet), /24 fps but the video is 30/);
   await assert.rejects(renderScene(p, p.plan.scenes[1], 'preview', undefined, quiet), /no active camera/);
   await assert.rejects(renderScene(p, p.plan.scenes[2], 'preview', undefined, quiet), /no file yet/);
 });

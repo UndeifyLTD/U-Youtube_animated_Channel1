@@ -2,7 +2,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { StudioError } from '../core/project.mjs';
+import { StudioError } from '../core/shows.mjs';
 
 function tool(name, args, cwd) {
   const r = spawnSync(name, args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28 });

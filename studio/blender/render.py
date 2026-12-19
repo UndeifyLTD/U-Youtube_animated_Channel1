@@ -44,7 +44,7 @@ def main():
         fail("The scene has no active camera.")
     fps = r.fps / r.fps_base
     if abs(fps - job["fps"]) > 0.001:
-        fail("The scene is set to %g fps but the project is %g fps." % (fps, job["fps"]))
+        fail("The scene is set to %g fps but the video is %g fps." % (fps, job["fps"]))
     missing = sorted({i.filepath for i in bpy.data.images
                       if i.source == "FILE" and i.users and not i.packed_file
                       and not os.path.exists(bpy.path.abspath(i.filepath, library=i.library))})

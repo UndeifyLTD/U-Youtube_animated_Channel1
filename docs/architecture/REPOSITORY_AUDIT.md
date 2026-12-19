@@ -15,6 +15,8 @@ The project is moving from a two-character low-poly channel to a reusable cinema
 > - **`.blend` files are the master copy, in Git LFS.** This replaces decision 3.
 > - **Correction:** the repository is public, which this audit did not mention.
 
+> **Update, 2026-12-19:** `projects/` now holds shows, and each show holds its episodes. The layout in section 14 is out of date; see `docs/workflow.md`.
+
 ## Summary
 
 1. **The repo can't make a video today.** It holds a character library, a set, a camera module, a preview page and a GPU benchmark. The skill file describes a full pipeline that isn't here.
