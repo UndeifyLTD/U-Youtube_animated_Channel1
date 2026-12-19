@@ -6,6 +6,7 @@ A reusable studio for short cinematic explainer videos. Scenes are built live in
 - `README.md`: setup and commands.
 - `docs/workflow.md`: how a video gets made, and the rules every scene must follow. Read it before any scene or video work.
 - `docs/blender-recipes.md`: lighting, materials and camera moves that worked. Read it before building a scene, and add to it after.
+- `docs/script-and-sound.md`: hooks, voices and mixing. Read it before writing a script or making audio.
 - `projects/<show>/show.md`: that show's style and rules. Read it before working on any of its episodes.
 - `docs/architecture/REPOSITORY_AUDIT.md`: why the studio is built this way.
 
@@ -19,9 +20,6 @@ A reusable studio for short cinematic explainer videos. Scenes are built live in
 - **Generated files stay out of Git:** `renders/`, `node_modules/` and all video files. Reference media too; only notes in any `references/` folder are committed.
 - **Never publish or upload** anything. Delivery is an MP4, plus a ProRes `.mov` master for final renders; posting is Isaac's call.
 - **One render at a time.** The graphics card has 6 GB of memory.
-
-## The Builder and Junior
-They are optional characters in `legacy/builder-junior/`. Before using either, read `CHARACTER_BIBLE.md` there. Don't change their design without Isaac's approval. The AI is called Junior, and in the story it runs on Claude: never call the cube "Claude", use Anthropic's logo or brand assets, or imply that Anthropic made, approves or sponsors it.
 
 ## Layout
 `studio/` holds the code, `projects/<show>/episodes/<episode>/` one folder per episode (with `part-1/`, `part-2/` only when Isaac asks for parts), `docs/research/` sourced facts for future episodes, `shared-assets/` the licence register and anything reused, `tests/` the tests. Run `npm test` after changing `studio/`, and `npm run test:blender` after changing anything that renders.

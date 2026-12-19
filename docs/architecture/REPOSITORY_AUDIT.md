@@ -15,7 +15,7 @@ The project is moving from a two-character low-poly channel to a reusable cinema
 > - **`.blend` files are the master copy, in Git LFS.** This replaces decision 3.
 > - **Correction:** the repository is public, which this audit did not mention.
 
-> **Update, 2026-12-19:** `projects/` now holds shows, and each show holds its episodes. The layout in section 14 is out of date; see `docs/workflow.md`.
+> **Update, 2026-12-19:** `projects/` now holds shows, and each show holds its episodes. The layout in section 14 is out of date; see `docs/workflow.md`. `legacy/` was removed on 2026-12-20 and is in Git history at `d87483b`.
 
 ## Summary
 

@@ -27,7 +27,7 @@ node studio/cli.mjs assemble my-show/001-first-idea   # MP4 and a report in its 
 
 To split an episode into parts, run `node studio/cli.mjs new-part my-show/001-first-idea`. Its existing video becomes `part-1`; then use `my-show/001-first-idea/part-2` in the commands above.
 
-If a render stops for any reason, run the same command again: it keeps the good frames and replaces missing or damaged ones. See [docs/workflow.md](docs/workflow.md) for the folder layout and the full process, and [docs/blender-recipes.md](docs/blender-recipes.md) for settings that worked.
+If a render stops for any reason, run the same command again: it keeps the good frames and replaces missing or damaged ones. See [docs/workflow.md](docs/workflow.md) for the folder layout and the full process, and [docs/blender-recipes.md](docs/blender-recipes.md) for settings that worked. Script, voice and sound notes are in [docs/script-and-sound.md](docs/script-and-sound.md).
 
 ## Test
 
@@ -36,4 +36,4 @@ npm test              # seconds
 npm run test:blender  # about a minute; needs Blender and the graphics card
 ```
 
-The earlier Builder and Junior channel is in [legacy/builder-junior](legacy/builder-junior/README.md).
+The earlier Builder and Junior channel and the Sahara prototypes were removed on 2026-12-20. They are in Git history at commit `d87483b`.

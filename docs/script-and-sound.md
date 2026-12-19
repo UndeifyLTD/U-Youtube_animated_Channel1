@@ -1,0 +1,37 @@
+# Script and sound: what we learned
+
+Kept from the earlier Builder and Junior channel (October to December 2026). The full old channel is in Git history at commit `d87483b`, under `legacy/builder-junior/`.
+
+## Hooks
+
+- The first line starts within about 2 seconds, in under about 10 words. No greeting, intro or logo.
+- The title and the first line make the same promise.
+- The first line raises a question that only the rest of the video answers.
+- End on the payoff. Ask for follows or comments in the caption or pinned comment, not in the video.
+
+## Viewers
+
+The earlier plan wrote for builders in Africa aged about 18 to 30. Each new show sets its own viewer in `show.md`. Short videos and small files still matter: many viewers pay for every megabyte.
+
+## What to measure
+
+- First: how many people watch instead of swiping, and the average percentage viewed. Starting bars, which were our own guesses: 70% and 80% after 10 Shorts.
+- Then: comments, shares, and follows per 1,000 views.
+- Change one thing per episode, so each result teaches something.
+
+## Voice
+
+- **Kokoro** (`kokoro-js`, model `onnx-community/Kokoro-82M-v1.0-ONNX`) runs free on this computer and voiced EP001. Good for timing tests.
+- **ElevenLabs** was the plan for finished voices. Check that the plan in use allows commercial videos first.
+- Make the voice before the scenes: its timing decides how long each shot lasts.
+- Save each take with its text and voice settings, and only remake a line when one of them changes.
+
+## Mix
+
+The studio takes one finished audio file (`narration` in `video.yaml`), so mix voice, music and effects first.
+
+1. Trim silence from each take, and add short fades (about 12 ms) so nothing clicks.
+2. Bring speech to about -21 dBFS RMS.
+3. Keep music far below speech, about -37 dB on average, and 6 to 8 dB lower while someone speaks.
+4. Finish with FFmpeg `loudnorm` in two passes, to -14 LUFS with a true peak of -1.5 dB: `loudnorm=I=-14:TP=-1.5:LRA=9`, with the first pass's measurements fed into the second.
+5. Remake the whole mix whenever the timing changes. An old sound left at an old time is easy to miss.
