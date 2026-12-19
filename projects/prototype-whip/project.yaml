@@ -1,0 +1,4 @@
+title: The water under the Sahara (whip pan test)
+format: "9:16"   # "9:16", "16:9" or "1:1"
+fps: 30          # 24, 25, 30 or 60; every .blend must match
+# narration: audio/narration.wav
