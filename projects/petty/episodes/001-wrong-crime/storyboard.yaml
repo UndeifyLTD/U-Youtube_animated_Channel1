@@ -1,6 +1,6 @@
 # The whole episode is one Blender file. Its 31 shots are cameras switched by timeline markers,
 # named "01 wide", "02 staring" and so on, and timed to audio/timings.json.
-# Captions are not made yet.
+# No captions, by choice (Isaac, 2026-12-20).
 scenes:
   - id: bedroom
     duration: 75.46666667

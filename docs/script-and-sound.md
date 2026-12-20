@@ -35,4 +35,5 @@ The studio takes one finished audio file (`narration` in `video.yaml`), so mix v
 2. Bring speech to about -21 dBFS RMS.
 3. Keep music far below speech, about -37 dB on average, and 6 to 8 dB lower while someone speaks.
 4. Finish with FFmpeg `loudnorm` in two passes, to -14 LUFS with a true peak of -1.5 dB: `loudnorm=I=-14:TP=-1.5:LRA=9`, with the first pass's measurements fed into the second.
-5. Remake the whole mix whenever the timing changes. An old sound left at an old time is easy to miss.
+5. If the finished video stays quieter than -14 LUFS, the voice has sharp peaks. Compress and limit it first. `projects/petty/episodes/001-wrong-crime/audio/make-mix.mjs` does this and also generates a room hum, clock ticks and a switch click, with nothing to license.
+6. Remake the whole mix whenever the timing changes. An old sound left at an old time is easy to miss.
