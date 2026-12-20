@@ -47,4 +47,4 @@ Both rigs have the same bones. Frames 1001 to 1006 hold ready-made poses, named 
 
 | Episode | Idea | Status |
 |---|---|---|
-| 001-wrong-crime | She says you cheated in her dream. You confess to the wrong thing. | Script approved, voice recorded and characters approved 2026-12-20; bedroom approved 2026-12-20; all 31 stills approved; no captions, by choice; final render started 2026-12-20 |
+| 001-wrong-crime | She says you cheated in her dream. You confess to the wrong thing. | Script approved, voice recorded and characters approved 2026-12-20; bedroom approved 2026-12-20; all 31 stills approved; no captions, by choice; final rendered 2026-12-20, not posted |
