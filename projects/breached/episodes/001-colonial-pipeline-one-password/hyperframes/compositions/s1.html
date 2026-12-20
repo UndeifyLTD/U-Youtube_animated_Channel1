@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;font-family:'Inter',sans-serif;color:#eaf0f6}
+.lab{font-family:'JetBrains Mono',monospace;font-size:30px;color:#7a8797;letter-spacing:.08em}
+.hd{position:absolute;left:130px;width:760px;font-weight:900;letter-spacing:-.03em;line-height:.96}
+.red{color:#ff4040}.cy{color:#5ad1c8}
+    #s1-head{top:330px;font-size:124px}
+    #s1-head span{display:block}
+    #s1-card{position:absolute;left:130px;width:760px;top:740px;height:290px;background:#121821;border:2px solid #2a3442;border-radius:18px;padding:34px}
+    #s1-field{margin-top:18px;height:84px;border:2px solid #3a4658;border-radius:10px;display:flex;align-items:center;padding:0 24px;gap:12px}
+    #s1-field i{width:22px;height:22px;border-radius:50%;background:#eaf0f6;display:block}
+    #s1-btn{margin-top:26px;height:66px;border-radius:10px;background:#1d2733;color:#7a8797;font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;letter-spacing:.12em}
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <h1 id="s1-head" class="hd"><span>ONE</span><span class="red">PASSWORD</span></h1>
+    <div id="s1-card">
+      <div class="lab">VPN LOGIN</div>
+      <div id="s1-field"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="s1-btn">SIGN IN</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-head", { y: 36, scale: 1.05 }, { y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#s1-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
+    tl.fromTo("#s1-field i", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.12, stagger: 0.1, ease: "back.out(2)" }, 0.9);
+    tl.to("#s1-btn", { backgroundColor: "#ff4040", color: "#fff", duration: 0.2 }, 2.7);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

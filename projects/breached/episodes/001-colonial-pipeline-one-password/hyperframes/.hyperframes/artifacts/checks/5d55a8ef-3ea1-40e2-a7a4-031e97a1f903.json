@@ -1,0 +1,275 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 27 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Isaac\\Downloads\\Repositories\\U-Youtube_animated_Channel1\\projects\\breached\\episodes\\001-colonial-pipeline-one-password\\hyperframes\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 9
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-composition-id": "captions",
+          "data-start": "0",
+          "data-track-index": "2",
+          "data-track-kind": "captions",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-hf-authored-duration": "36.92"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 137.81,
+          "y": 1158.05,
+          "width": 744.38,
+          "height": 75
+        },
+        "time": 6.153,
+        "rect": {
+          "left": 137.81,
+          "top": 1158.05,
+          "right": 882.19,
+          "bottom": 1233.05,
+          "width": 744.38,
+          "height": 75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "The CEO told the Senate",
+        "message": "<div> \"The CEO told the Senate\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.153,
+        "lastSeen": 34.869,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          6.153,
+          14.358,
+          22.562,
+          30.767,
+          34.869
+        ]
+      },
+      {
+        "selector": "#s6-src",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s6.html",
+        "bbox": {
+          "x": 130,
+          "y": 376,
+          "width": 818.73,
+          "height": 37
+        },
+        "time": 26.664,
+        "rect": {
+          "left": 130,
+          "top": 376,
+          "right": 948.73,
+          "bottom": 413,
+          "width": 818.73,
+          "height": 37
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Reported by Insurance Journal, Dark Reading",
+        "message": "<div> \"Reported by Insurance Journal, Dark Reading\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.664,
+        "lastSeen": 26.664,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.664
+        ]
+      }
+    ],
+    "duration": 36.92,
+    "samples": [
+      2.051,
+      6.153,
+      10.256,
+      14.358,
+      18.46,
+      22.562,
+      26.664,
+      30.767,
+      34.869,
+      36.887
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.051,
+      10.256,
+      18.46,
+      26.664,
+      34.869
+    ],
+    "checked": 19,
+    "passed": 19
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Our advice, not Colonial's\" (4 words) is on screen 1.25 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Our advice, not Colonial's",
+        "selector": "#s7-foot",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s7.html",
+        "bbox": {
+          "x": 130,
+          "y": 1046,
+          "width": 495.04999999999995,
+          "height": 37
+        },
+        "time": 35.673,
+        "words": 4,
+        "seconds": 1.251,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 35.299,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 35.423,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 35.548,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 35.673,
+            "opacity": 0.54,
+            "heightPx": 37
+          },
+          {
+            "time": 35.797,
+            "opacity": 0.88,
+            "heightPx": 37
+          },
+          {
+            "time": 35.922,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 36.047,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 36.421,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 36.546,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 36.671,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 36.795,
+            "opacity": 1,
+            "heightPx": 37
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 296
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

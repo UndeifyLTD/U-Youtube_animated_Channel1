@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;font-family:'Inter',sans-serif;color:#eaf0f6}
+.lab{font-family:'JetBrains Mono',monospace;font-size:30px;color:#7a8797;letter-spacing:.08em}
+.hd{position:absolute;left:130px;width:760px;font-weight:900;letter-spacing:-.03em;line-height:.96}
+.red{color:#ff4040}.cy{color:#5ad1c8}
+    #s6-top{position:absolute;left:130px;top:320px;font-weight:700;font-size:34px;letter-spacing:.1em;font-family:'JetBrains Mono',monospace}
+    #s6-src{position:absolute;left:130px;top:376px}
+    #s6-mic{position:absolute;left:390px;top:450px;width:240px;height:300px}
+    #s6-unk{position:absolute;left:130px;width:760px;top:790px;font-weight:900;font-size:118px;letter-spacing:-.03em;line-height:.95}
+    #s6-q{position:absolute;left:130px;width:760px;top:1032px}
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div id="s6-top">SENATE HEARING · JUNE 2021</div>
+    <div id="s6-src" class="lab" style="font-size:28px">Insurance Journal, Dark Reading</div>
+    <svg id="s6-mic" viewBox="0 0 240 300" fill="none">
+      <rect x="80" y="10" width="80" height="150" rx="40" fill="#eaf0f6"/>
+      <path d="M40 130 a80 80 0 0 0 160 0" stroke="#eaf0f6" stroke-width="14" stroke-linecap="round"/>
+      <path d="M120 210 V270 M70 280 H170" stroke="#eaf0f6" stroke-width="14" stroke-linecap="round"/>
+    </svg>
+    <div id="s6-unk"><span class="red">STILL</span><br>UNKNOWN</div>
+    <div id="s6-q" class="lab">HOW THEY GOT THE PASSWORD</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-top", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.0);
+    tl.fromTo("#s6-src", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.4);
+    tl.fromTo("#s6-mic", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.6);
+    tl.fromTo("#s6-unk", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 2.6);
+    tl.fromTo("#s6-q", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.5);
+    window.__timelines["s6"] = tl;
+  </script>
+</template>

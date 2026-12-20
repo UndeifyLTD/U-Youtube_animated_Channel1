@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;font-family:'Inter',sans-serif;color:#eaf0f6}
+.lab{font-family:'JetBrains Mono',monospace;font-size:30px;color:#7a8797;letter-spacing:.08em}
+.hd{position:absolute;left:130px;width:760px;font-weight:900;letter-spacing:-.03em;line-height:.96}
+.red{color:#ff4040}.cy{color:#5ad1c8}
+    #s3-head{top:320px;font-size:104px}
+    .s3row{position:absolute;left:130px;width:760px;height:120px;background:#121821;border:2px solid #2a3442;border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-weight:700;font-size:42px}
+    .s3row small{font-family:'JetBrains Mono',monospace;font-size:28px;color:#7a8797;font-weight:400;display:block;margin-top:4px}
+    .tg{width:104px;height:54px;border-radius:27px;background:#5ad1c8;position:relative;flex:none}
+    .tg::after{content:"";position:absolute;right:6px;top:6px;width:42px;height:42px;border-radius:50%;background:#0a0d12}
+    #s3-r1{top:600px}#s3-r2{top:736px}#s3-r3{top:872px}
+    #s3-r3 .tg{background:#ff4040}
+    #s3-tag{position:absolute;left:600px;top:905px;font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;background:#2a3442;color:#eaf0f6;padding:6px 14px;border-radius:8px}
+    #s3-on{position:absolute;left:130px;top:1010px;font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:700;color:#ff4040;letter-spacing:.1em}
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <h1 id="s3-head" class="hd">OLD VPN<br><span class="red">ACCOUNT</span></h1>
+    <div id="s3-r1" class="s3row"><div>Email<small>in use</small></div><div class="tg"></div></div>
+    <div id="s3-r2" class="s3row"><div>Files<small>in use</small></div><div class="tg"></div></div>
+    <div id="s3-r3" class="s3row"><div id="s3-r3t">VPN (old)<small id="s3-r3s">no longer used</small></div><div id="s3-tg3" class="tg"></div></div>
+    <div id="s3-tag">UNUSED</div>
+    <div id="s3-on">STILL SWITCHED ON</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-head", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s3-r1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.7);
+    tl.fromTo("#s3-r2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.9);
+    tl.fromTo("#s3-r3", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 1.2);
+    tl.to("#s3-r3", { borderColor: "#ff4040", duration: 0.25 }, 1.5);
+    tl.to("#s3-r1, #s3-r2", { opacity: 0.35, duration: 0.3 }, 2.6);
+    tl.to("#s3-r3t", { color: "#7a8797", duration: 0.4 }, 2.8);
+    tl.fromTo("#s3-tag", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 3.0);
+    tl.fromTo("#s3-on", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.7);
+    tl.fromTo("#s3-tg3", { boxShadow: "0 0 0px rgba(255,64,64,0)" }, { boxShadow: "0 0 40px rgba(255,64,64,0.9)", duration: 0.4, repeat: 1, yoyo: true }, 4.8);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>
