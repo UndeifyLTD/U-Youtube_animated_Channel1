@@ -2,10 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
-import { createEpisode, createPart, createShow, loadVideo, StudioError } from './core/shows.mjs';
+import { createEpisode, createPart, createShow, findVideo, loadVideo, ROOT, StudioError } from './core/shows.mjs';
 import { checkGpu, frameSet, renderScene, sceneFrames } from './blender/blender.mjs';
 import { findBadFrames, framePath } from './core/frames.mjs';
 import { assemble } from './ffmpeg/assemble.mjs';
+import { buildNarration, loadVoice, missingLines, pricePerCharacter, recordLines } from './voice/voice.mjs';
 
 const HELP = `Usage: node studio/cli.mjs <command>
 
@@ -14,6 +15,8 @@ const HELP = `Usage: node studio/cli.mjs <command>
   new-part <show>/<episode>      add a part; the first time, the existing video becomes part-1
 
   validate <video>               check video.yaml and storyboard.yaml
+  voice <video> [--record]       list the lines in voice.yaml that need recording and their cost;
+                                 --record pays for them through OpenRouter and joins the narration
   gpu                            show the graphics hardware Blender can use
   stills <video> [--scene id]    one full-quality frame from the middle of each scene
   render <video> [--scene id] [--quality preview|final]
@@ -53,6 +56,22 @@ const commands = {
     const { plan } = loadVideo(target);
     console.log(`Valid: ${plan.width}x${plan.height}, ${plan.fps} fps, ${(plan.totalFrames / plan.fps).toFixed(2)} s`);
     for (const s of plan.scenes) console.log(`  ${s.id}: ${+(s.frames / plan.fps).toFixed(3)} s, ${s.engine}, Blender frames ${s.firstFrame}-${s.lastFrame}${s.transition ? `, then ${s.transition.type}` : ''}`);
+  },
+  async voice(target, { record }) {
+    const dir = findVideo(target);
+    const v = loadVoice(dir);
+    const todo = missingLines(dir, v);
+    if (todo.length) {
+      const characters = todo.reduce((n, l) => n + l.input.length, 0);
+      const price = await pricePerCharacter(v.model);
+      console.log(`${todo.length} of ${v.lines.length} line(s) to record, ${characters} characters, ${price === null ? 'cost unknown' : `about $${(characters * price).toFixed(2)}`}`);
+      if (!record) return console.log('Nothing was recorded. Add --record to pay for these and join the narration.');
+      const env = path.join(ROOT, '.env');
+      if (fs.existsSync(env)) process.loadEnvFile(env);
+      await recordLines(dir, v, todo, process.env.OPENROUTER_API_KEY);
+    }
+    const { file, seconds } = buildNarration(dir, v);
+    console.log(`${file}\n${v.lines.length} lines, ${seconds.toFixed(1)} s`);
   },
   async gpu() {
     const g = await checkGpu();
@@ -101,7 +120,7 @@ const commands = {
 
 function readArgs() {
   try {
-    return parseArgs({ allowPositionals: true, options: { scene: { type: 'string' }, quality: { type: 'string', default: 'preview' }, help: { type: 'boolean', short: 'h' } } });
+    return parseArgs({ allowPositionals: true, options: { scene: { type: 'string' }, record: { type: 'boolean', default: false }, quality: { type: 'string', default: 'preview' }, help: { type: 'boolean', short: 'h' } } });
   } catch (e) {
     throw new StudioError(`${e.message}\n\n${HELP}`);
   }

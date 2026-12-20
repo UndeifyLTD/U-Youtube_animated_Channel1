@@ -13,10 +13,10 @@ projects/
         brief.md               the idea and a source for every claim
         references/  assets/   only for this episode
         video.yaml             size and frame rate
-        script.md  storyboard.yaml  scenes/  audio/  renders/
+        script.md  voice.yaml  storyboard.yaml  scenes/  audio/  renders/
       002-second-idea/         an episode split into parts
         brief.md  references/  assets/       shared by its parts
-        part-1/                video.yaml, script.md, storyboard.yaml, scenes/, audio/, renders/
+        part-1/                video.yaml, script.md, voice.yaml, storyboard.yaml, scenes/, audio/, renders/
         part-2/
 ```
 
@@ -30,6 +30,7 @@ projects/
 `<video>` below means `<show>/001-first-idea`, or `<show>/002-second-idea/part-1` when there are parts.
 
 1. **Plan.** `node studio/cli.mjs new-show <show>` once, then `new-episode <show>/<name>` for each episode. Fill in `show.md`, then `brief.md`, `script.md`, `video.yaml` and `storyboard.yaml`. Every factual claim needs a source in the brief.
+   For a spoken video, put the lines in `voice.yaml` and run `voice <video>` to see the cost, then add `--record` (paid, so Isaac approves it). It writes `audio/narration.wav`, and `audio/timings.json` with the time of every word. Set shot lengths from those, and set `narration: audio/narration.wav` in `video.yaml`.
 2. **Validate.** `validate <video>` lists every mistake at once. When it passes, it prints each scene's Blender frame range.
 3. **Build each scene live in Blender** through MCP, and save it as `scenes/<id>.blend` in the video's folder. Start from [blender-recipes.md](blender-recipes.md).
 4. **Approve stills.** `stills <video>`. Isaac approves them before any full render.

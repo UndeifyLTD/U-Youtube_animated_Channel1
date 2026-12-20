@@ -19,6 +19,7 @@ If Blender isn't in its usual Windows folder, set the `BLENDER` environment vari
 ```sh
 node studio/cli.mjs new-show my-show                  # creates projects/my-show
 node studio/cli.mjs new-episode my-show/first-idea    # creates episodes/001-first-idea inside it
+node studio/cli.mjs voice my-show/001-first-idea      # lists the lines to record and the cost; add --record to pay
 node studio/cli.mjs validate my-show/001-first-idea   # checks the storyboard, prints exact frames
 node studio/cli.mjs stills my-show/001-first-idea     # one finished frame per scene, for approval
 node studio/cli.mjs render my-show/001-first-idea     # half-size preview; add --quality final

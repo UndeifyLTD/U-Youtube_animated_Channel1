@@ -22,7 +22,8 @@ The earlier plan wrote for builders in Africa aged about 18 to 30. Each new show
 ## Voice
 
 - **Kokoro** (`kokoro-js`, model `onnx-community/Kokoro-82M-v1.0-ONNX`) runs free on this computer and voiced EP001. Good for timing tests.
-- **ElevenLabs** was the plan for finished voices. Check that the plan in use allows commercial videos first.
+- **OpenRouter** is how finished voices are made now (`voice` command, key in `.env`). ElevenLabs v4 costs about $0.08 for a 150-word script and returns the time of every word.
+- **ElevenLabs** directly was the earlier plan for finished voices. Whichever route is used, check that its terms allow commercial videos first.
 - Make the voice before the scenes: its timing decides how long each shot lasts.
 - Save each take with its text and voice settings, and only remake a line when one of them changes.
 

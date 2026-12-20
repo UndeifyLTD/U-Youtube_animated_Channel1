@@ -1,0 +1,941 @@
+{
+ "seconds": 75.46,
+ "lines": [
+  {
+   "who": "narrator",
+   "say": "It's three in the morning. Your girlfriend is staring at you.",
+   "start": 0.2,
+   "end": 3.73,
+   "words": [
+    {
+     "text": "It's",
+     "start": 0.2,
+     "end": 0.42
+    },
+    {
+     "text": "three",
+     "start": 0.5,
+     "end": 0.66
+    },
+    {
+     "text": "in",
+     "start": 0.74,
+     "end": 0.82
+    },
+    {
+     "text": "the",
+     "start": 0.86,
+     "end": 0.9
+    },
+    {
+     "text": "morning.",
+     "start": 0.98,
+     "end": 1.7
+    },
+    {
+     "text": "Your",
+     "start": 1.94,
+     "end": 2.1
+    },
+    {
+     "text": "girlfriend",
+     "start": 2.22,
+     "end": 2.5
+    },
+    {
+     "text": "is",
+     "start": 2.58,
+     "end": 2.74
+    },
+    {
+     "text": "staring",
+     "start": 2.82,
+     "end": 3.14
+    },
+    {
+     "text": "at",
+     "start": 3.22,
+     "end": 3.38
+    },
+    {
+     "text": "you.",
+     "start": 3.46,
+     "end": 3.73
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "You cheated on me.",
+   "start": 4.73,
+   "end": 5.98,
+   "words": [
+    {
+     "text": "You",
+     "start": 4.79,
+     "end": 4.95
+    },
+    {
+     "text": "cheated",
+     "start": 5.03,
+     "end": 5.35
+    },
+    {
+     "text": "on",
+     "start": 5.43,
+     "end": 5.51
+    },
+    {
+     "text": "me.",
+     "start": 5.59,
+     "end": 5.98
+    }
+   ]
+  },
+  {
+   "who": "you",
+   "say": "I was asleep.",
+   "start": 6.78,
+   "end": 7.99,
+   "words": [
+    {
+     "text": "I",
+     "start": 6.83,
+     "end": 6.91
+    },
+    {
+     "text": "was",
+     "start": 6.99,
+     "end": 7.15
+    },
+    {
+     "text": "asleep.",
+     "start": 7.27,
+     "end": 7.99
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "In my dream.",
+   "start": 8.49,
+   "end": 9.61,
+   "words": [
+    {
+     "text": "In",
+     "start": 8.57,
+     "end": 8.65
+    },
+    {
+     "text": "my",
+     "start": 8.73,
+     "end": 8.89
+    },
+    {
+     "text": "dream.",
+     "start": 8.97,
+     "end": 9.61
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "say": "You relax. Legally, this is excellent news.",
+   "start": 10.61,
+   "end": 14.25,
+   "words": [
+    {
+     "text": "You",
+     "start": 10.66,
+     "end": 10.74
+    },
+    {
+     "text": "relax.",
+     "start": 10.82,
+     "end": 11.78
+    },
+    {
+     "text": "Legally,",
+     "start": 12.02,
+     "end": 12.66
+    },
+    {
+     "text": "this",
+     "start": 12.74,
+     "end": 12.82
+    },
+    {
+     "text": "is",
+     "start": 12.9,
+     "end": 13.14
+    },
+    {
+     "text": "excellent",
+     "start": 13.22,
+     "end": 13.62
+    },
+    {
+     "text": "news.",
+     "start": 13.7,
+     "end": 14.25
+    }
+   ]
+  },
+  {
+   "who": "you",
+   "say": "So I didn't do anything.",
+   "start": 14.95,
+   "end": 17.01,
+   "words": [
+    {
+     "text": "So",
+     "start": 15.1,
+     "end": 15.34
+    },
+    {
+     "text": "I",
+     "start": 15.74,
+     "end": 15.9
+    },
+    {
+     "text": "didn't",
+     "start": 15.98,
+     "end": 16.14
+    },
+    {
+     "text": "do",
+     "start": 16.22,
+     "end": 16.3
+    },
+    {
+     "text": "anything.",
+     "start": 16.38,
+     "end": 17.01
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "That's exactly what you said in the dream.",
+   "start": 17.51,
+   "end": 19.81,
+   "words": [
+    {
+     "text": "That's",
+     "start": 17.52,
+     "end": 17.76
+    },
+    {
+     "text": "exactly",
+     "start": 17.92,
+     "end": 18.4
+    },
+    {
+     "text": "what",
+     "start": 18.48,
+     "end": 18.56
+    },
+    {
+     "text": "you",
+     "start": 18.64,
+     "end": 18.72
+    },
+    {
+     "text": "said",
+     "start": 18.8,
+     "end": 18.96
+    },
+    {
+     "text": "in",
+     "start": 19,
+     "end": 19.04
+    },
+    {
+     "text": "the",
+     "start": 19.08,
+     "end": 19.12
+    },
+    {
+     "text": "dream.",
+     "start": 19.2,
+     "end": 19.81
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "say": "You should stop talking. You ask what she looked like.",
+   "start": 20.71,
+   "end": 24.36,
+   "words": [
+    {
+     "text": "You",
+     "start": 20.76,
+     "end": 20.84
+    },
+    {
+     "text": "should",
+     "start": 20.96,
+     "end": 21.08
+    },
+    {
+     "text": "stop",
+     "start": 21.24,
+     "end": 21.4
+    },
+    {
+     "text": "talking.",
+     "start": 21.48,
+     "end": 22.4
+    },
+    {
+     "text": "You",
+     "start": 22.76,
+     "end": 22.92
+    },
+    {
+     "text": "ask",
+     "start": 23.08,
+     "end": 23.24
+    },
+    {
+     "text": "what",
+     "start": 23.32,
+     "end": 23.4
+    },
+    {
+     "text": "she",
+     "start": 23.48,
+     "end": 23.56
+    },
+    {
+     "text": "looked",
+     "start": 23.64,
+     "end": 23.88
+    },
+    {
+     "text": "like.",
+     "start": 23.96,
+     "end": 24.36
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "Why? Are you going to look for her?",
+   "start": 24.96,
+   "end": 27.32,
+   "words": [
+    {
+     "text": "Why?",
+     "start": 25.02,
+     "end": 25.82
+    },
+    {
+     "text": "Are",
+     "start": 25.9,
+     "end": 25.98
+    },
+    {
+     "text": "you",
+     "start": 26.06,
+     "end": 26.14
+    },
+    {
+     "text": "going",
+     "start": 26.26,
+     "end": 26.38
+    },
+    {
+     "text": "to",
+     "start": 26.42,
+     "end": 26.46
+    },
+    {
+     "text": "look",
+     "start": 26.54,
+     "end": 26.7
+    },
+    {
+     "text": "for",
+     "start": 26.78,
+     "end": 26.94
+    },
+    {
+     "text": "her?",
+     "start": 27.06,
+     "end": 27.32
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "say": "You try a new strategy. You blame the other you.",
+   "start": 28.22,
+   "end": 31.67,
+   "words": [
+    {
+     "text": "You",
+     "start": 28.25,
+     "end": 28.33
+    },
+    {
+     "text": "try",
+     "start": 28.45,
+     "end": 28.57
+    },
+    {
+     "text": "a",
+     "start": 28.65,
+     "end": 28.69
+    },
+    {
+     "text": "new",
+     "start": 28.73,
+     "end": 28.89
+    },
+    {
+     "text": "strategy.",
+     "start": 28.97,
+     "end": 29.93
+    },
+    {
+     "text": "You",
+     "start": 30.25,
+     "end": 30.33
+    },
+    {
+     "text": "blame",
+     "start": 30.41,
+     "end": 30.65
+    },
+    {
+     "text": "the",
+     "start": 30.73,
+     "end": 30.89
+    },
+    {
+     "text": "other",
+     "start": 30.97,
+     "end": 31.21
+    },
+    {
+     "text": "you.",
+     "start": 31.29,
+     "end": 31.67
+    }
+   ]
+  },
+  {
+   "who": "you",
+   "say": "That guy's an idiot. You deserve better.",
+   "start": 32.17,
+   "end": 34.97,
+   "words": [
+    {
+     "text": "That",
+     "start": 32.25,
+     "end": 32.41
+    },
+    {
+     "text": "guy's",
+     "start": 32.45,
+     "end": 32.65
+    },
+    {
+     "text": "an",
+     "start": 32.77,
+     "end": 32.89
+    },
+    {
+     "text": "idiot.",
+     "start": 32.97,
+     "end": 33.69
+    },
+    {
+     "text": "You",
+     "start": 33.93,
+     "end": 34.09
+    },
+    {
+     "text": "deserve",
+     "start": 34.17,
+     "end": 34.49
+    },
+    {
+     "text": "better.",
+     "start": 34.69,
+     "end": 34.97
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "At least he remembered my birthday.",
+   "start": 35.57,
+   "end": 37.58,
+   "words": [
+    {
+     "text": "At",
+     "start": 35.64,
+     "end": 35.8
+    },
+    {
+     "text": "least",
+     "start": 35.88,
+     "end": 36.04
+    },
+    {
+     "text": "he",
+     "start": 36.12,
+     "end": 36.2
+    },
+    {
+     "text": "remembered",
+     "start": 36.36,
+     "end": 36.6
+    },
+    {
+     "text": "my",
+     "start": 36.68,
+     "end": 36.84
+    },
+    {
+     "text": "birthday.",
+     "start": 37.12,
+     "end": 37.58
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "say": "You look at your phone. It's the fourteenth. Her birthday was the thirteenth.",
+   "start": 39.58,
+   "end": 44.56,
+   "words": [
+    {
+     "text": "You",
+     "start": 39.61,
+     "end": 39.69
+    },
+    {
+     "text": "look",
+     "start": 39.77,
+     "end": 39.85
+    },
+    {
+     "text": "at",
+     "start": 39.89,
+     "end": 39.93
+    },
+    {
+     "text": "your",
+     "start": 40.01,
+     "end": 40.09
+    },
+    {
+     "text": "phone.",
+     "start": 40.17,
+     "end": 40.89
+    },
+    {
+     "text": "It's",
+     "start": 41.21,
+     "end": 41.37
+    },
+    {
+     "text": "the",
+     "start": 41.45,
+     "end": 41.53
+    },
+    {
+     "text": "fourteenth.",
+     "start": 41.65,
+     "end": 42.53
+    },
+    {
+     "text": "Her",
+     "start": 42.81,
+     "end": 42.97
+    },
+    {
+     "text": "birthday",
+     "start": 43.21,
+     "end": 43.45
+    },
+    {
+     "text": "was",
+     "start": 43.53,
+     "end": 43.61
+    },
+    {
+     "text": "the",
+     "start": 43.69,
+     "end": 43.77
+    },
+    {
+     "text": "thirteenth.",
+     "start": 43.85,
+     "end": 44.56
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "say": "You now have two crimes. One of them is real.",
+   "start": 45.56,
+   "end": 49.07,
+   "words": [
+    {
+     "text": "You",
+     "start": 45.59,
+     "end": 45.67
+    },
+    {
+     "text": "now",
+     "start": 45.75,
+     "end": 45.91
+    },
+    {
+     "text": "have",
+     "start": 45.99,
+     "end": 46.23
+    },
+    {
+     "text": "two",
+     "start": 46.31,
+     "end": 46.47
+    },
+    {
+     "text": "crimes.",
+     "start": 46.55,
+     "end": 47.43
+    },
+    {
+     "text": "One",
+     "start": 47.67,
+     "end": 47.75
+    },
+    {
+     "text": "of",
+     "start": 47.83,
+     "end": 47.91
+    },
+    {
+     "text": "them",
+     "start": 48.03,
+     "end": 48.15
+    },
+    {
+     "text": "is",
+     "start": 48.39,
+     "end": 48.47
+    },
+    {
+     "text": "real.",
+     "start": 48.55,
+     "end": 49.07
+    }
+   ]
+  },
+  {
+   "who": "you",
+   "say": "I'm sorry.",
+   "start": 50.07,
+   "end": 51.12,
+   "words": [
+    {
+     "text": "I'm",
+     "start": 50.2,
+     "end": 50.36
+    },
+    {
+     "text": "sorry.",
+     "start": 50.44,
+     "end": 51.12
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "For what?",
+   "start": 51.72,
+   "end": 52.67,
+   "words": [
+    {
+     "text": "For",
+     "start": 51.84,
+     "end": 52
+    },
+    {
+     "text": "what?",
+     "start": 52.08,
+     "end": 52.67
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "say": "You think very carefully.",
+   "start": 53.17,
+   "end": 54.98,
+   "words": [
+    {
+     "text": "You",
+     "start": 53.29,
+     "end": 53.37
+    },
+    {
+     "text": "think",
+     "start": 53.53,
+     "end": 53.69
+    },
+    {
+     "text": "very",
+     "start": 53.85,
+     "end": 54.17
+    },
+    {
+     "text": "carefully.",
+     "start": 54.25,
+     "end": 54.98
+    }
+   ]
+  },
+  {
+   "who": "you",
+   "say": "For cheating on you.",
+   "start": 56.58,
+   "end": 57.83,
+   "words": [
+    {
+     "text": "For",
+     "start": 56.63,
+     "end": 56.79
+    },
+    {
+     "text": "cheating",
+     "start": 56.87,
+     "end": 57.19
+    },
+    {
+     "text": "on",
+     "start": 57.27,
+     "end": 57.43
+    },
+    {
+     "text": "you.",
+     "start": 57.51,
+     "end": 57.83
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "say": "She nods. She kisses your forehead. She turns off the lamp.",
+   "start": 59.03,
+   "end": 63.26,
+   "words": [
+    {
+     "text": "She",
+     "start": 59.13,
+     "end": 59.21
+    },
+    {
+     "text": "nods.",
+     "start": 59.29,
+     "end": 60.05
+    },
+    {
+     "text": "She",
+     "start": 60.33,
+     "end": 60.49
+    },
+    {
+     "text": "kisses",
+     "start": 60.53,
+     "end": 60.81
+    },
+    {
+     "text": "your",
+     "start": 60.93,
+     "end": 61.05
+    },
+    {
+     "text": "forehead.",
+     "start": 61.17,
+     "end": 62.01
+    },
+    {
+     "text": "She",
+     "start": 62.17,
+     "end": 62.33
+    },
+    {
+     "text": "turns",
+     "start": 62.45,
+     "end": 62.61
+    },
+    {
+     "text": "off",
+     "start": 62.65,
+     "end": 62.81
+    },
+    {
+     "text": "the",
+     "start": 62.85,
+     "end": 62.89
+    },
+    {
+     "text": "lamp.",
+     "start": 62.97,
+     "end": 63.26
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "say": "You lie there in the dark, proud of yourself. You got away with it.",
+   "start": 64.06,
+   "end": 68.36,
+   "words": [
+    {
+     "text": "You",
+     "start": 64.09,
+     "end": 64.17
+    },
+    {
+     "text": "lie",
+     "start": 64.25,
+     "end": 64.41
+    },
+    {
+     "text": "there",
+     "start": 64.49,
+     "end": 64.65
+    },
+    {
+     "text": "in",
+     "start": 64.69,
+     "end": 64.73
+    },
+    {
+     "text": "the",
+     "start": 64.81,
+     "end": 64.89
+    },
+    {
+     "text": "dark,",
+     "start": 65.09,
+     "end": 65.77
+    },
+    {
+     "text": "proud",
+     "start": 65.85,
+     "end": 66.09
+    },
+    {
+     "text": "of",
+     "start": 66.13,
+     "end": 66.17
+    },
+    {
+     "text": "yourself.",
+     "start": 66.25,
+     "end": 67.09
+    },
+    {
+     "text": "You",
+     "start": 67.37,
+     "end": 67.45
+    },
+    {
+     "text": "got",
+     "start": 67.53,
+     "end": 67.61
+    },
+    {
+     "text": "away",
+     "start": 67.69,
+     "end": 67.93
+    },
+    {
+     "text": "with",
+     "start": 68.01,
+     "end": 68.09
+    },
+    {
+     "text": "it.",
+     "start": 68.21,
+     "end": 68.36
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "There was no dream.",
+   "start": 69.66,
+   "end": 71.15,
+   "words": [
+    {
+     "text": "There",
+     "start": 69.76,
+     "end": 69.92
+    },
+    {
+     "text": "was",
+     "start": 70,
+     "end": 70.24
+    },
+    {
+     "text": "no",
+     "start": 70.32,
+     "end": 70.48
+    },
+    {
+     "text": "dream.",
+     "start": 70.56,
+     "end": 71.15
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "say": "You confessed to the wrong crime.",
+   "start": 72.45,
+   "end": 74.46,
+   "words": [
+    {
+     "text": "You",
+     "start": 72.56,
+     "end": 72.6
+    },
+    {
+     "text": "confessed",
+     "start": 72.64,
+     "end": 73.2
+    },
+    {
+     "text": "to",
+     "start": 73.24,
+     "end": 73.28
+    },
+    {
+     "text": "the",
+     "start": 73.32,
+     "end": 73.36
+    },
+    {
+     "text": "wrong",
+     "start": 73.44,
+     "end": 73.76
+    },
+    {
+     "text": "crime.",
+     "start": 73.84,
+     "end": 74.46
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+# The lines to record, in order. "node studio/cli.mjs voice petty/001-wrong-crime" shows what needs recording.
+# pause is the silence after a line, in seconds. Changing it costs nothing.
+# To record a line again, add "take: 2" to it.
+model: elevenlabs/eleven-v4
+voice: will
+tone: "[deadpan]"
+lead: 0.2
+lines:
+  - { who: narrator, pause: 1.0, say: "It's three in the morning. Your girlfriend is staring at you." }
+  - { who: her, pause: 0.8, say: "You cheated on me." }
+  - { who: you, pause: 0.5, say: "I was asleep." }
+  - { who: her, pause: 1.0, say: "In my dream." }
+  - { who: narrator, pause: 0.7, say: "You relax. Legally, this is excellent news." }
+  - { who: you, pause: 0.5, say: "So I didn't do anything." }
+  - { who: her, pause: 0.9, say: "That's exactly what you said in the dream." }
+  - { who: narrator, pause: 0.6, say: "You should stop talking. You ask what she looked like." }
+  - { who: her, pause: 0.9, say: "Why? Are you going to look for her?" }
+  - { who: narrator, pause: 0.5, say: "You try a new strategy. You blame the other you." }
+  - { who: you, pause: 0.6, say: "That guy's an idiot. You deserve better." }
+  - { who: her, pause: 2.0, say: "At least he remembered my birthday." }
+  - { who: narrator, pause: 1.0, say: "You look at your phone. It's the fourteenth. Her birthday was the thirteenth." }
+  - { who: narrator, pause: 1.0, say: "You now have two crimes. One of them is real." }
+  - { who: you, pause: 0.6, say: "I'm sorry." }
+  - { who: her, pause: 0.5, say: "For what?" }
+  - { who: narrator, pause: 1.6, say: "You think very carefully." }
+  - { who: you, pause: 1.2, say: "For cheating on you." }
+  - { who: narrator, pause: 0.8, say: "She nods. She kisses your forehead. She turns off the lamp." }
+  - { who: narrator, pause: 1.3, say: "You lie there in the dark, proud of yourself. You got away with it." }
+  - { who: her, pause: 1.3, say: "There was no dream." }
+  - { who: narrator, pause: 1.0, say: "You confessed to the wrong crime." }

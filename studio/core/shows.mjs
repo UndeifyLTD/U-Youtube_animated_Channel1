@@ -84,7 +84,7 @@ export function createPart(show, episode, root = PROJECTS) {
   return part;
 }
 
-function findVideo(arg, root) {
+export function findVideo(arg, root = PROJECTS) {
   if (!arg) throw new StudioError('Name a video, such as "my-show/001-first-idea" or "my-show/001-first-idea/part-2".');
   const given = path.resolve(arg);
   if (fs.existsSync(path.join(given, 'video.yaml'))) return given;

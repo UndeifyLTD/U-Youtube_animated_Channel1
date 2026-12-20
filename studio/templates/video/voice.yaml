@@ -1,0 +1,8 @@
+# The lines to record, in order, through OpenRouter. "node studio/cli.mjs voice <video>" shows the cost first.
+# pause is the silence after a line, in seconds. Changing it costs nothing.
+# To record a line again, add "take: 2" to it.
+model: elevenlabs/eleven-v4
+voice: will
+# tone: "[deadpan]"      # a delivery tag added to every line; a line can set its own
+lines:
+  - { who: narrator, pause: 1, say: "First line." }
