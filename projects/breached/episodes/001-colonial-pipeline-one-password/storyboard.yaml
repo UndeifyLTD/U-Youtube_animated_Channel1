@@ -1,0 +1,37 @@
+# Each scene is built live in Blender and saved as scenes/<id>.blend.
+scenes:
+  - id: one-password
+    duration: 4
+    engine: eevee
+    notes: Dark server room, long aisle. Camera rushes down the aisle toward one glowing login screen with a single password field, then holds.
+  - id: not-weak
+    duration: 5
+    engine: eevee
+    notes: Close on the password field filling with dots, many different characters. Whip pan out. Nothing red yet.
+    transition: { type: smoothup, duration: 0.4 }
+  - id: old-account
+    duration: 7
+    engine: eevee
+    notes: Pull back through rows of racks to one forgotten machine under dust, its green light still on. Red ring marks it.
+    transition: { type: smoothup, duration: 0.4 }
+  - id: one-lock
+    duration: 5
+    engine: eevee
+    notes: A single door with one padlock. Camera orbits and holds.
+  - id: first-sign
+    duration: 5
+    engine: eevee
+    notes: Calendar date 29 April 2021 appears on the wall of the dark room, a shadow moves behind the glass.
+    transition: { type: smoothup, duration: 0.4 }
+  - id: dont-know
+    duration: 6
+    engine: eevee
+    notes: Empty hearing-room chair and microphone, then a question mark of light on the wall. Slow push in.
+  - id: your-turn
+    duration: 8
+    engine: eevee
+    notes: Camera turns to a phone in the viewer's hand, listing old accounts; one toggle switches off and a second lock appears on another.
+
+captions:
+  - { start: 0.2, end: 3.5, text: "One password" }
+  - { start: 3.5, end: 4.0, text: "got hackers in." }
