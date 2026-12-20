@@ -1,0 +1,17 @@
+# Each scene is built live in Blender and saved as scenes/<id>.blend.
+# Its first frame is 1001. "node studio/cli.mjs validate <video>" prints the exact frames,
+# including the spare ones a transition needs.
+scenes:
+  - id: opening
+    duration: 3
+    engine: eevee            # or cycles
+    notes: What the viewer sees and how the camera moves.
+    transition:              # leave out for a hard cut
+      type: smoothup
+      duration: 0.4
+  - id: closing
+    duration: 3
+
+# One to three words at a time, timed to the speech.
+captions:
+  - { start: 0.2, end: 1.2, text: "First words" }
