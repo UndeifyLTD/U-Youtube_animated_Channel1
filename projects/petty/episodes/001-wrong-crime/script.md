@@ -4,7 +4,7 @@ Approved by Isaac on 2026-12-20. 152 words, about 70 seconds. One narrator reads
 
 | # | Who | Line | Picture |
 |---|---|---|---|
-| 1 | Narrator | It's three in the morning. Your girlfriend is staring at you. | Both in bed, lamp on. A small cake sits on her nightstand, and nobody mentions it |
+| 1 | Narrator | It's three in the morning. Your girlfriend is staring at you. | Both in bed, lamp on. A small cake sits on his nightstand, next to his phone, and nobody mentions it |
 | 2 | Her | You cheated on me. | Her face, close |
 | 3 | You | I was asleep. | One eye open |
 | 4 | Her | In my dream. | She doesn't blink |
@@ -16,7 +16,7 @@ Approved by Isaac on 2026-12-20. 152 words, about 70 seconds. One narrator reads
 | 10 | Narrator | You try a new strategy. You blame the other you. | He sits up, confident |
 | 11 | You | That guy's an idiot. You deserve better. | Hand on heart |
 | 12 | Her | At least he remembered my birthday. | Two seconds of silence |
-| 13 | Narrator | You look at your phone. It's the fourteenth. Her birthday was the thirteenth. | Phone screen, then his face |
+| 13 | Narrator | You look at your phone. It's the fourteenth. Her birthday was the thirteenth. | He takes the phone from beside the cake. Phone screen, then his face |
 | 14 | Narrator | You now have two crimes. One of them is real. | Very close on his eyes |
 | 15 | You | I'm sorry. | Small in the frame |
 | 16 | Her | For what? | One eyebrow up |
@@ -25,4 +25,4 @@ Approved by Isaac on 2026-12-20. 152 words, about 70 seconds. One narrator reads
 | 19 | Narrator | She nods. She kisses your forehead. She turns off the lamp. | Three quick shots |
 | 20 | Narrator | You lie there in the dark, proud of yourself. You got away with it. | He smiles in blue light |
 | 21 | Her | There was no dream. | Her eyes open in the dark |
-| 22 | Narrator | You confessed to the wrong crime. | His smile is gone. Behind him, the cake |
+| 22 | Narrator | You confessed to the wrong crime. | His smile is gone. His eyes slide to the cake |

@@ -53,6 +53,23 @@ No `transition` in the storyboard: the two scenes join with a hard cut at peak b
 - Rock, water-filled pores and the cut face are one material on one mesh, using Voronoi cells for the grains.
 - The counter is a Geometry Nodes group ("Age counter") that turns an animated number into text.
 
+## Simple cartoon characters
+
+From `projects/petty/assets/characters.blend` (December 2026, Eevee). Both characters together are about 125,000 vertices, nearly half of them his hair.
+
+- **Eyes are full spheres** set into the head, about two thirds of a radius deep, with the pupil as a cap on the same sphere. Turning the eye bone then always looks right. Eyelids are half-spheres around the same centre, so they rotate shut.
+- **Mouths are one thin patch** on the face with shape keys. New shape keys start at value 1 in Blender 5.3, so set them to 0 or every shape mixes together.
+- **Hands:** separate finger shapes joined with a voxel Remesh (4 mm) and Smooth look like one soft hand.
+- **A bonnet in a hair colour reads as hair.** A strong non-hair colour, a band and a ruffle fixed it.
+- **Locs:** about 120 tubes grown from points spread over the scalp. Each step bends towards the ground and is pushed back out of the head, so they drape by themselves. A thin dark cap underneath hides the gaps.
+- **Set pose keyframes to Constant**, so library poses don't blend into each other.
+- **Sitting in bed:** lean the hips back 20 degrees, bend the neck forward 19 so the face stays level, and bend the thighs up 68.
+- **Duvets are shaped by a formula,** not cloth simulation: soft bumps over each leg plus a few low waves. Hard-edged bumps look like boxes.
+- **Night interiors:** a warm area light standing in for the lamp does most of the work; the bulb itself only lights the wall. For lamp off, use a blue area light as the moon plus a weak fill, or dark skin loses its detail.
+- **One room, one file:** an episode set in one place can be a single `.blend`. Give every shot its own camera, switch them with camera-bound timeline markers, and time the markers to `audio/timings.json`. Hold pose keys with Constant interpolation and let only the cameras glide.
+- **Render time:** this bedroom takes about 1.8 s a frame at 1080x1920 with 64 samples, and 0.3 s at 40% size with 16 samples (RTX 4050).
+- **MCP safe mode** rejects lambdas, functions passed as values, and imports such as `time`. Write plain `def` functions.
+
 ## What fell short
 
 Judged by Junior from the finished frames:
