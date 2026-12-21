@@ -10,7 +10,6 @@ Read this before working on any episode of this show. What is written here appli
 - **Hook:** the first line is the strangest or most relatable moment, in under about 10 words, before any setup. The title and the first line make the same promise.
 - **Voice and captions:** no narrator from episode 002 on. The main character tells it himself as "I", first to the viewer and then inside the scene. Anyone else who speaks gets their own stock voice. Through OpenRouter: ElevenLabs v4, voices set per speaker in each episode's `voice.yaml`. Every line is acted: a delivery tag for the feeling and a `level` for the loudness (whisper about -9, loud +4). Episode 001 used one deadpan narrator, voice Will (Isaac's choice, 2026-12-20). Episode 002 uses audio Isaac made himself in ElevenLabs, one voice for every character (2026-12-21). Captions are one to four words in capitals. Leave about a second of silence after most lines for the reaction.
 - **Never:**
-  - Copy the reference's characters, rooms, jokes or script. We take the format only.
   - Strong swearing. Keep it mild unless Isaac says otherwise.
 
 ## Writing rules
@@ -50,3 +49,4 @@ Both rigs have the same bones. Frames 1001 to 1006 hold ready-made poses, named 
 |---|---|---|
 | 001-wrong-crime | She says you cheated in her dream. You confess to the wrong thing. | Script approved, voice recorded and characters approved 2026-12-20; bedroom approved 2026-12-20; all 31 stills approved; no captions, by choice; final rendered 2026-12-20, not posted |
 | 002-no-gifts | You and your girlfriend agree on no gifts. At 3 a.m. the tree is buried in fourteen boxes, all yours, and Santa is eating your cookie. | Script v4 approved to build 2026-12-21 (hook chosen from three recorded options); voice tool updated (a voice per speaker, a level per line); audio supplied by Isaac (one voice for all, 59.6 s) and timed |
+| 003-one-job | Her best friend is meant to find a rich man to fund the three of them. She brings someone who needs forty dollars. Close to a reference video, Isaac's choice. | Script v1 draft 2026-12-21, not approved; Tasha not designed; nothing recorded |

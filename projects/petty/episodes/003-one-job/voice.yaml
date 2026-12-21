@@ -1,0 +1,12 @@
+# The lines to record, in order, through OpenRouter. "node studio/cli.mjs voice <video>" shows the cost first.
+# pause is the silence after a line, in seconds. Changing it costs nothing.
+# To record a line again, add "take: 2" to it.
+model: elevenlabs/eleven-v4
+voice: will              # the default voice, for any speaker not listed under voices
+voices:                  # one voice per speaker; "who" on each line picks one
+  him: liam
+# tone: "[deadpan]"      # a delivery tag added to every line; a line can set its own
+lines:
+  # level is loudness in dB against a normal line (0): a whisper is about -9, soft -4, loud +4. Range -20 to 10.
+  # Changing level costs nothing: it is applied when the takes are joined, not when they are recorded.
+  - { who: him, pause: 1, level: 0, tone: "[deadpan, to the camera]", say: "First line." }

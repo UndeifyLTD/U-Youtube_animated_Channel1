@@ -27,7 +27,7 @@ The earlier plan wrote for builders in Africa aged about 18 to 30. Each new show
 - Make the voice before the scenes: its timing decides how long each shot lasts.
 - Save each take with its text and voice settings, and only remake a line when one of them changes.
 - **Acting, not reading.** From Petty 002 on there is no narrator: the main character tells the story himself, as "I", first to the viewer and then inside the scene. Anyone else who speaks gets their own voice (`voices:` in `voice.yaml`, picked from the stock voices the model lists). Every line has a delivery tag (`tone`, for example `[whispering, frozen with fear]`) and a `level` in dB against a normal line: whisper about -9, soft -4, normal 0, loud +4. Check a take by listening, change the tag or `take: 2` to record it again, or just change `level`, which is free.
-- The mix must not squash these differences. Heavy compression makes a whisper and a shout the same loudness; use light compression and check the loudest and quietest lines in the finished mix (see Mix).
+- The mix must not squash these differences. Heavy compression makes a whisper and a shout the same loudness; use a limiter rather than a compressor, and for dialogue with a wide range use one fixed gain plus a limiter instead of `loudnorm`'s dynamic mode, which lifts quiet lines by different amounts and blurs the performance (Petty 002: the biggest shift of one line against the others was 4.7 dB with loudnorm, 1.9 dB with a fixed gain). A line that already peaks near 0 dBFS can't be raised, so accept a loudness a little under -14 (about -15 LUFS) when the peak ceiling stops the mix there. Check the loudest and quietest lines in the finished mix (`check-mix.mjs` in Petty 002 does).
 
 ## Mix
 
