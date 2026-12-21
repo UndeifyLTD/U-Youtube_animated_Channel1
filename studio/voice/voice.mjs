@@ -21,7 +21,14 @@ const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 export function checkVoice(doc) {
   const errors = [];
   const d = doc && typeof doc === 'object' && !Array.isArray(doc) ? doc : {};
-  for (const k of ['model', 'voice']) if (typeof d[k] !== 'string' || !d[k].trim()) errors.push(`${k}: must be text`);
+  if (typeof d.model !== 'string' || !d.model.trim()) errors.push('model: must be text');
+  if (d.voice !== undefined && (typeof d.voice !== 'string' || !d.voice.trim())) errors.push('voice: must be text');
+  let voices = d.voices ?? {};
+  if (typeof voices !== 'object' || voices === null || Array.isArray(voices)) {
+    errors.push('voices: must list each speaker and their voice, such as "him: liam"');
+    voices = {};
+  }
+  for (const [who, name] of Object.entries(voices)) if (typeof name !== 'string' || !name.trim()) errors.push(`voices.${who}: must be text`);
   if (d.tone !== undefined && typeof d.tone !== 'string') errors.push('tone: must be text, such as "[deadpan]"');
   const ok = (n) => isNum(n) && n >= 0 && n <= 10;
   for (const k of ['lead', 'pause']) if (d[k] !== undefined && !ok(d[k])) errors.push(`${k}: must be 0 to 10 seconds`);
@@ -33,9 +40,12 @@ export function checkVoice(doc) {
     if (l?.pause !== undefined && !ok(l.pause)) errors.push(`${at}: pause must be 0 to 10 seconds`);
     if (l?.tone !== undefined && typeof l.tone !== 'string') errors.push(`${at}: tone must be text`);
     if (l?.take !== undefined && !(Number.isInteger(l.take) && l.take > 0)) errors.push(`${at}: take must be 1, 2, 3...`);
-    for (const k of Object.keys(l ?? {})) if (!['who', 'say', 'pause', 'tone', 'take'].includes(k)) errors.push(`${at}: unknown setting "${k}"`);
+    if (l?.level !== undefined && !(isNum(l.level) && l.level >= -20 && l.level <= 10)) errors.push(`${at}: level must be a number from -20 to 10 (decibels against a normal line)`);
+    for (const k of Object.keys(l ?? {})) if (!['who', 'say', 'pause', 'tone', 'take', 'level'].includes(k)) errors.push(`${at}: unknown setting "${k}"`);
+    const voice = typeof l?.who === 'string' ? (Object.hasOwn(voices, l.who) ? voices[l.who] : d.voice) : undefined;
+    if (typeof l?.who === 'string' && l.who.trim() && !voice) errors.push(`${at}: no voice for "${l.who}". Add them under voices: or set a default voice:`);
     const tone = l?.tone ?? d.tone ?? '';
-    return { who: l?.who, say: String(l?.say ?? '').trim(), input: `${tone} ${l?.say ?? ''}`.trim(), pause: l?.pause ?? d.pause ?? 0.7, take: l?.take ?? 1 };
+    return { who: l?.who, say: String(l?.say ?? '').trim(), input: `${tone} ${l?.say ?? ''}`.trim(), pause: l?.pause ?? d.pause ?? 0.7, take: l?.take ?? 1, voice, level: isNum(l?.level) ? l.level : 0 };
   });
   return { voice: { model: d.model, voice: d.voice, lead: d.lead ?? 0.2, lines }, errors };
 }
@@ -50,7 +60,7 @@ export function loadVoice(dir) {
   return voice;
 }
 
-export const takeKey = (v, line) => crypto.createHash('sha256').update(JSON.stringify([v.model, v.voice, line.input, line.take])).digest('hex').slice(0, 16);
+export const takeKey = (v, line) => crypto.createHash('sha256').update(JSON.stringify([v.model, line.voice, line.input, line.take])).digest('hex').slice(0, 16);
 const takeFile = (dir, v, line, ext) => path.join(dir, 'audio/vo', `${takeKey(v, line)}.${ext}`);
 const recorded = (dir, v, line) => ['mp3', 'json'].every((ext) => fs.existsSync(takeFile(dir, v, line, ext)));
 export const missingLines = (dir, v) => v.lines.filter((l) => !recorded(dir, v, l));
@@ -87,7 +97,7 @@ export async function recordLines(dir, v, lines, key, send = fetch) {
           method: 'POST',
           signal: AbortSignal.timeout(60000),
           headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: v.model, voice: v.voice, input: line.input, response_format: 'mp3', timestamp_granularities: ['word'] }),
+          body: JSON.stringify({ model: v.model, voice: line.voice, input: line.input, response_format: 'mp3', timestamp_granularities: ['word'] }),
         });
         if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 200)}`);
         const { audio, words } = await r.json();
@@ -129,12 +139,13 @@ export function joinTakes(lines, lead, rate = RATE) {
   const parts = [];
   const timings = [];
   let at = Math.round(lead * rate);
-  for (const { who, say, pause, pcm, words } of lines) {
+  for (const { who, say, pause, pcm, words, level = 0 } of lines) {
     const [from, to] = speechRange(pcm, rate);
     const cut = pcm.slice(from, to);
     const rms = Math.sqrt(cut.reduce((s, x) => s + x * x, 0) / cut.length);
     const peak = cut.reduce((m, x) => Math.max(m, Math.abs(x)), 0);
-    const gain = Math.min(db(SPEECH_DB) / rms, db(PEAK_DB) / peak);
+    // "level" moves a line up or down from the standard speech level, so a whisper stays quiet and a shout stays loud.
+    const gain = Math.min(db(SPEECH_DB + level) / rms, db(PEAK_DB) / peak);
     const fade = Math.round(rate * 0.012);
     for (let i = 0; i < cut.length; i++) cut[i] *= gain * Math.min(1, i / fade, (cut.length - 1 - i) / fade);
     const start = at / rate, end = (at + cut.length) / rate;

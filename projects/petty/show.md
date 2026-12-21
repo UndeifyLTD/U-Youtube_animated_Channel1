@@ -5,9 +5,10 @@ Read this before working on any episode of this show. What is written here appli
 - **What it is:** pure comedy. "You" and your girlfriend, one tiny domestic problem, and a last line that flips it. No lesson.
 - **Viewer:** not set yet. Isaac to confirm.
 - **Format:** 9:16, 30 fps, 60 to 90 seconds, about 25 to 30 shots.
-- **Look:** original low-poly characters with big round heads, simple dark eyes, brows and mouths, in flat, bright rooms. Built in Blender.
-- **Camera:** posed shots that barely move, each with a slow push in, joined by hard cuts. Mouths don't move with the speech; the brows do the acting.
-- **Voice and captions:** one deadpan narrator plays every part, through OpenRouter: ElevenLabs v4, voice Will, tone `[deadpan]` (Isaac's choice, 2026-12-20). Captions are one to four words in capitals, with the spoken word highlighted. Leave about a second of silence after most lines for the reaction.
+- **Look:** original low-poly characters with big round heads, simple dark eyes, brows and mouths. Built in Blender. Rooms fit the story: flat and bright by day, moody and coloured by their own lights at night.
+- **Camera and motion** (Isaac, 2026-12-21: "the animation shouldn't be too light like our first video"): every shot has a body action and a camera move (circle, push in, handheld shake, tilt), joined by hard cuts. Hold a shot still only for a punchline. Mouths move with the speech. Episode 001 was posed shots that barely moved with still mouths; don't go back to that.
+- **Hook:** the first line is the strangest or most relatable moment, in under about 10 words, before any setup. The title and the first line make the same promise.
+- **Voice and captions:** no narrator from episode 002 on. The main character tells it himself as "I", first to the viewer and then inside the scene. Anyone else who speaks gets their own stock voice. Through OpenRouter: ElevenLabs v4, voices set per speaker in each episode's `voice.yaml`. Every line is acted: a delivery tag for the feeling and a `level` for the loudness (whisper about -9, loud +4). Episode 001 used one deadpan narrator, voice Will (Isaac's choice, 2026-12-20). Captions are one to four words in capitals. Leave about a second of silence after most lines for the reaction.
 - **Never:**
   - Copy the reference's characters, rooms, jokes or script. We take the format only.
   - Strong swearing. Keep it mild unless Isaac says otherwise.
@@ -48,3 +49,4 @@ Both rigs have the same bones. Frames 1001 to 1006 hold ready-made poses, named 
 | Episode | Idea | Status |
 |---|---|---|
 | 001-wrong-crime | She says you cheated in her dream. You confess to the wrong thing. | Script approved, voice recorded and characters approved 2026-12-20; bedroom approved 2026-12-20; all 31 stills approved; no captions, by choice; final rendered 2026-12-20, not posted |
+| 002-no-gifts | You and your girlfriend agree on no gifts. At 3 a.m. the tree is buried in fourteen boxes, all yours, and Santa is eating your cookie. | Script v4 approved to build 2026-12-21 (hook chosen from three recorded options); voice tool updated; voices not recorded yet |

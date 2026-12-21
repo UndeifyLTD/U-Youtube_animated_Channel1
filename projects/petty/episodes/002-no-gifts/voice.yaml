@@ -1,0 +1,35 @@
+# The lines to record, in order. Needs the voice-tool update in the plan (Task 1): `voices:` and `level:` are new.
+# voices: one voice per speaker, picked from the 21 on Eleven v4. him is liam (chosen from the hook recordings); her and santa are first guesses until auditioned.
+# level: loudness in dB against a normal line. A whisper is about -9, a shout about +4. Changing it costs nothing.
+# pause: the silence after a line, in seconds. Changing it costs nothing.
+# To record a line again, add "take: 2" to it.
+model: elevenlabs/eleven-v4
+voices:
+  him: liam
+  her: jessica
+  santa: bill
+lead: 0.2
+lines:
+  - { who: him,   level: -2, pause: 0.6, tone: "[suspicious, low, quietly alarmed]", say: "She said no gifts. So who are these fourteen boxes for?" }
+  - { who: him,   level: 0,  pause: 0.5, tone: "[flat, matter-of-fact, then smug]", say: "We agreed: no gifts this year. So I got her nothing." }
+  - { who: him,   level: 0,  pause: 0.8, tone: "[smug, telling a story]", say: "Saved three hundred dollars. Felt like a genius." }
+  - { who: him,   level: -9, pause: 0.7, tone: "[whispering, frozen with fear]", say: "I only came down for a snack. Santa's eating it." }
+  - { who: santa, level: 0,  pause: 0.9, tone: "[deep, slow, jolly but ominous, chewing]", say: "Ho ho ho. No gifts, huh?" }
+  - { who: him,   level: 4,  pause: 0.5, tone: "[panicking, loud]", say: "We agreed! She said no gifts!" }
+  - { who: santa, level: -2, pause: 1.1, tone: "[deadpan, world-weary]", say: "Son. Seventeen hundred years. Nobody has ever meant that." }
+  - { who: him,   level: 4,  pause: 0.4, tone: "[desperate, loud]", say: "It's the thought that counts!" }
+  - { who: santa, level: -3, pause: 1.5, tone: "[dry, flat]", say: "Did you have one?" }
+  - { who: him,   level: -6, pause: 0.6, tone: "[hushed, to the camera]", say: "Santa's blocking the stairs. So I call her." }
+  - { who: her,   level: -4, pause: 0.4, tone: "[groggy, annoyed]", say: "It's three a.m. What." }
+  - { who: him,   level: 2,  pause: 0.5, tone: "[forced casual, far too bright]", say: "Hey babe! Quick question. Did you get me anything?" }
+  - { who: her,   level: 0,  pause: 0.4, tone: "[instantly awake, suspicious]", say: "No. Did you get me something?" }
+  - { who: him,   level: 3,  pause: 0.5, tone: "[too fast, lying]", say: "No! Obviously not! We agreed!" }
+  - { who: her,   level: -3, pause: 1.2, tone: "[sweet, relieved, sleepy]", say: "Good. Me neither. Goodnight." }
+  - { who: him,   level: -9, pause: 1.3, tone: "[whispering, betrayed]", say: "She's lying." }
+  - { who: santa, level: 0,  pause: 0.8, tone: "[smug, jolly]", say: "Told you." }
+  - { who: him,   level: 3,  pause: 0.5, tone: "[begging, loud]", say: "Santa, please. You must have something!" }
+  - { who: santa, level: 0,  pause: 1.0, tone: "[warm, jolly, businesslike]", say: "I have one gift left. Wrapped. Free delivery." }
+  - { who: him,   level: -4, pause: 1.0, tone: "[muffled, miserable, forced cheer]", say: "Merry Christmas." }
+  - { who: her,   level: -2, pause: 0.9, tone: "[deadpan, mug in hand]", say: "I said no gifts." }
+  - { who: him,   level: -3, pause: 0.7, tone: "[muffled, small, outraged]", say: "You got me fourteen." }
+  - { who: her,   level: -2, pause: 0.5, tone: "[calm, sipping]", say: "That's different." }
