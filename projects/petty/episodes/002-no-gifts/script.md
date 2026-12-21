@@ -1,6 +1,6 @@
 # No Gifts
 
-Draft v4. The hook (line 1) is the one Isaac chose from three recorded options on 2026-12-21. 136 words, about 70 seconds. No narrator: **Him** tells the story himself, first to the viewer, then inside the scene. Her and Santa have their own voices.
+Draft v4. The hook (line 1) is the one Isaac chose from three recorded options on 2026-12-21. 136 words, 59.6 seconds, from the audio Isaac supplied. No narrator: **Him** tells the story himself, first to the viewer, then inside the scene. One voice reads all three characters: the audio Isaac made in ElevenLabs (the Delivery column is a guide for the animation; the Level column is not used).
 
 **Level** is loudness against a normal line (0). Whisper about -9, soft -4, normal 0, loud +4.
 

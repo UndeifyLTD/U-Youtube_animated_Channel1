@@ -1,0 +1,869 @@
+{
+ "seconds": 59.559,
+ "lines": [
+  {
+   "who": "him",
+   "say": "She said no gifts. So who are these fourteen boxes for?",
+   "start": 0.0,
+   "end": 3.965,
+   "words": [
+    {
+     "text": "She",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "text": "said",
+     "start": 0.32,
+     "end": 0.6
+    },
+    {
+     "text": "no",
+     "start": 0.6,
+     "end": 0.92
+    },
+    {
+     "text": "gifts.",
+     "start": 0.92,
+     "end": 1.42
+    },
+    {
+     "text": "So",
+     "start": 2.1,
+     "end": 2.1
+    },
+    {
+     "text": "who",
+     "start": 2.1,
+     "end": 2.3
+    },
+    {
+     "text": "are",
+     "start": 2.3,
+     "end": 2.42
+    },
+    {
+     "text": "these",
+     "start": 2.42,
+     "end": 2.58
+    },
+    {
+     "text": "fourteen",
+     "start": 2.58,
+     "end": 3.02
+    },
+    {
+     "text": "boxes",
+     "start": 3.02,
+     "end": 3.4
+    },
+    {
+     "text": "for?",
+     "start": 3.4,
+     "end": 3.88
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "We agreed: no gifts this year. So I got her nothing.",
+   "start": 4.316,
+   "end": 8.562,
+   "words": [
+    {
+     "text": "We",
+     "start": 4.34,
+     "end": 4.48
+    },
+    {
+     "text": "agreed:",
+     "start": 4.48,
+     "end": 4.96
+    },
+    {
+     "text": "no",
+     "start": 5.42,
+     "end": 5.62
+    },
+    {
+     "text": "gifts",
+     "start": 5.62,
+     "end": 5.86
+    },
+    {
+     "text": "this",
+     "start": 5.86,
+     "end": 6.14
+    },
+    {
+     "text": "year.",
+     "start": 6.14,
+     "end": 6.44
+    },
+    {
+     "text": "So",
+     "start": 7.02,
+     "end": 7.62
+    },
+    {
+     "text": "I",
+     "start": 7.62,
+     "end": 7.8
+    },
+    {
+     "text": "got",
+     "start": 7.8,
+     "end": 7.94
+    },
+    {
+     "text": "her",
+     "start": 7.94,
+     "end": 8.08
+    },
+    {
+     "text": "nothing.",
+     "start": 8.08,
+     "end": 8.38
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "Saved three hundred dollars. Felt like a genius.",
+   "start": 8.898,
+   "end": 11.979,
+   "words": [
+    {
+     "text": "Saved",
+     "start": 9.02,
+     "end": 9.26
+    },
+    {
+     "text": "three",
+     "start": 9.26,
+     "end": 9.4
+    },
+    {
+     "text": "hundred",
+     "start": 9.4,
+     "end": 9.54
+    },
+    {
+     "text": "dollars.",
+     "start": 9.54,
+     "end": 9.68
+    },
+    {
+     "text": "Felt",
+     "start": 10.46,
+     "end": 11.06
+    },
+    {
+     "text": "like",
+     "start": 11.06,
+     "end": 11.22
+    },
+    {
+     "text": "a",
+     "start": 11.22,
+     "end": 11.36
+    },
+    {
+     "text": "genius.",
+     "start": 11.36,
+     "end": 11.8
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "I only came down for a snack. Santa's eating it.",
+   "start": 12.456,
+   "end": 15.193,
+   "words": [
+    {
+     "text": "I",
+     "start": 12.456,
+     "end": 12.54
+    },
+    {
+     "text": "only",
+     "start": 12.54,
+     "end": 12.72
+    },
+    {
+     "text": "came",
+     "start": 12.72,
+     "end": 12.92
+    },
+    {
+     "text": "down",
+     "start": 12.92,
+     "end": 13.12
+    },
+    {
+     "text": "for",
+     "start": 13.12,
+     "end": 13.3
+    },
+    {
+     "text": "a",
+     "start": 13.3,
+     "end": 13.44
+    },
+    {
+     "text": "snack.",
+     "start": 13.44,
+     "end": 13.76
+    },
+    {
+     "text": "Santa's",
+     "start": 14.54,
+     "end": 14.74
+    },
+    {
+     "text": "eating",
+     "start": 14.74,
+     "end": 14.9
+    },
+    {
+     "text": "it.",
+     "start": 14.9,
+     "end": 15.193
+    }
+   ]
+  },
+  {
+   "who": "santa",
+   "say": "Ho ho ho. No gifts, huh?",
+   "start": 15.439,
+   "end": 17.654,
+   "words": [
+    {
+     "text": "Ho",
+     "start": 15.439,
+     "end": 15.726
+    },
+    {
+     "text": "ho",
+     "start": 15.726,
+     "end": 16.013
+    },
+    {
+     "text": "ho.",
+     "start": 16.013,
+     "end": 16.3
+    },
+    {
+     "text": "No",
+     "start": 16.3,
+     "end": 16.9
+    },
+    {
+     "text": "gifts,",
+     "start": 16.9,
+     "end": 17.3
+    },
+    {
+     "text": "huh?",
+     "start": 17.42,
+     "end": 17.6
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "We agreed! She said no gifts!",
+   "start": 17.934,
+   "end": 20.551,
+   "words": [
+    {
+     "text": "We",
+     "start": 17.934,
+     "end": 18.14
+    },
+    {
+     "text": "agreed!",
+     "start": 18.14,
+     "end": 18.7
+    },
+    {
+     "text": "She",
+     "start": 19.12,
+     "end": 19.22
+    },
+    {
+     "text": "said",
+     "start": 19.22,
+     "end": 19.54
+    },
+    {
+     "text": "no",
+     "start": 19.54,
+     "end": 19.88
+    },
+    {
+     "text": "gifts!",
+     "start": 19.88,
+     "end": 20.36
+    }
+   ]
+  },
+  {
+   "who": "santa",
+   "say": "Son. Seventeen hundred years. Nobody has ever meant that.",
+   "start": 20.898,
+   "end": 25.558,
+   "words": [
+    {
+     "text": "Son.",
+     "start": 20.898,
+     "end": 21.24
+    },
+    {
+     "text": "Seventeen",
+     "start": 21.88,
+     "end": 22.16
+    },
+    {
+     "text": "hundred",
+     "start": 22.16,
+     "end": 22.44
+    },
+    {
+     "text": "years.",
+     "start": 22.44,
+     "end": 23.36
+    },
+    {
+     "text": "Nobody",
+     "start": 24.04,
+     "end": 24.26
+    },
+    {
+     "text": "has",
+     "start": 24.26,
+     "end": 24.52
+    },
+    {
+     "text": "ever",
+     "start": 24.52,
+     "end": 24.94
+    },
+    {
+     "text": "meant",
+     "start": 24.94,
+     "end": 25.2
+    },
+    {
+     "text": "that.",
+     "start": 25.2,
+     "end": 25.54
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "It's the thought that counts!",
+   "start": 25.821,
+   "end": 27.191,
+   "words": [
+    {
+     "text": "It's",
+     "start": 25.821,
+     "end": 25.96
+    },
+    {
+     "text": "the",
+     "start": 25.96,
+     "end": 26.14
+    },
+    {
+     "text": "thought",
+     "start": 26.14,
+     "end": 26.38
+    },
+    {
+     "text": "that",
+     "start": 26.38,
+     "end": 26.6
+    },
+    {
+     "text": "counts!",
+     "start": 26.6,
+     "end": 26.96
+    }
+   ]
+  },
+  {
+   "who": "santa",
+   "say": "Did you have one?",
+   "start": 27.525,
+   "end": 28.133,
+   "words": [
+    {
+     "text": "Did",
+     "start": 27.525,
+     "end": 27.6
+    },
+    {
+     "text": "you",
+     "start": 27.6,
+     "end": 27.74
+    },
+    {
+     "text": "have",
+     "start": 27.74,
+     "end": 27.9
+    },
+    {
+     "text": "one?",
+     "start": 27.9,
+     "end": 28.08
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "Santa's blocking the stairs. So I call her.",
+   "start": 28.519,
+   "end": 31.22,
+   "words": [
+    {
+     "text": "Santa's",
+     "start": 28.519,
+     "end": 28.94
+    },
+    {
+     "text": "blocking",
+     "start": 28.94,
+     "end": 29.2
+    },
+    {
+     "text": "the",
+     "start": 29.2,
+     "end": 29.46
+    },
+    {
+     "text": "stairs.",
+     "start": 29.46,
+     "end": 29.92
+    },
+    {
+     "text": "So",
+     "start": 30.62,
+     "end": 30.62
+    },
+    {
+     "text": "I",
+     "start": 30.62,
+     "end": 30.76
+    },
+    {
+     "text": "call",
+     "start": 30.76,
+     "end": 30.96
+    },
+    {
+     "text": "her.",
+     "start": 30.96,
+     "end": 31.22
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "It's three a.m. What.",
+   "start": 31.642,
+   "end": 33.546,
+   "words": [
+    {
+     "text": "It's",
+     "start": 31.7,
+     "end": 31.92
+    },
+    {
+     "text": "three",
+     "start": 31.92,
+     "end": 32.2
+    },
+    {
+     "text": "a.m.",
+     "start": 32.2,
+     "end": 32.56
+    },
+    {
+     "text": "What.",
+     "start": 33.1,
+     "end": 33.38
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "Hey babe! Quick question. Did you get me anything?",
+   "start": 33.982,
+   "end": 37.001,
+   "words": [
+    {
+     "text": "Hey",
+     "start": 33.982,
+     "end": 34.1
+    },
+    {
+     "text": "babe!",
+     "start": 34.1,
+     "end": 34.28
+    },
+    {
+     "text": "Quick",
+     "start": 34.7,
+     "end": 34.88
+    },
+    {
+     "text": "question.",
+     "start": 34.88,
+     "end": 35.26
+    },
+    {
+     "text": "Did",
+     "start": 35.66,
+     "end": 35.8
+    },
+    {
+     "text": "you",
+     "start": 35.8,
+     "end": 36.04
+    },
+    {
+     "text": "get",
+     "start": 36.04,
+     "end": 36.34
+    },
+    {
+     "text": "me",
+     "start": 36.34,
+     "end": 36.52
+    },
+    {
+     "text": "anything?",
+     "start": 36.52,
+     "end": 36.8
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "No. Did you get me something?",
+   "start": 37.325,
+   "end": 39.133,
+   "words": [
+    {
+     "text": "No.",
+     "start": 37.325,
+     "end": 37.56
+    },
+    {
+     "text": "Did",
+     "start": 37.98,
+     "end": 38.14
+    },
+    {
+     "text": "you",
+     "start": 38.14,
+     "end": 38.32
+    },
+    {
+     "text": "get",
+     "start": 38.32,
+     "end": 38.5
+    },
+    {
+     "text": "me",
+     "start": 38.5,
+     "end": 38.7
+    },
+    {
+     "text": "something?",
+     "start": 38.7,
+     "end": 38.94
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "No! Obviously not! We agreed!",
+   "start": 39.355,
+   "end": 41.929,
+   "words": [
+    {
+     "text": "No!",
+     "start": 39.38,
+     "end": 39.7
+    },
+    {
+     "text": "Obviously",
+     "start": 40.06,
+     "end": 40.4
+    },
+    {
+     "text": "not!",
+     "start": 40.4,
+     "end": 40.86
+    },
+    {
+     "text": "We",
+     "start": 41.1,
+     "end": 41.28
+    },
+    {
+     "text": "agreed!",
+     "start": 41.28,
+     "end": 41.7
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "Good. Me neither. Goodnight.",
+   "start": 42.254,
+   "end": 44.932,
+   "words": [
+    {
+     "text": "Good.",
+     "start": 42.254,
+     "end": 42.44
+    },
+    {
+     "text": "Me",
+     "start": 42.8,
+     "end": 42.92
+    },
+    {
+     "text": "neither.",
+     "start": 42.92,
+     "end": 43.22
+    },
+    {
+     "text": "Goodnight.",
+     "start": 44.4,
+     "end": 44.8
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "She's lying.",
+   "start": 45.331,
+   "end": 46.116,
+   "words": [
+    {
+     "text": "She's",
+     "start": 45.331,
+     "end": 45.62
+    },
+    {
+     "text": "lying.",
+     "start": 45.62,
+     "end": 46.02
+    }
+   ]
+  },
+  {
+   "who": "santa",
+   "say": "Told you.",
+   "start": 46.591,
+   "end": 47.393,
+   "words": [
+    {
+     "text": "Told",
+     "start": 46.98,
+     "end": 47.12
+    },
+    {
+     "text": "you.",
+     "start": 47.12,
+     "end": 47.393
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "Santa, please. You must have something!",
+   "start": 47.7,
+   "end": 50.432,
+   "words": [
+    {
+     "text": "Santa,",
+     "start": 47.92,
+     "end": 48.1
+    },
+    {
+     "text": "please.",
+     "start": 48.44,
+     "end": 48.68
+    },
+    {
+     "text": "You",
+     "start": 49.08,
+     "end": 49.18
+    },
+    {
+     "text": "must",
+     "start": 49.18,
+     "end": 49.44
+    },
+    {
+     "text": "have",
+     "start": 49.44,
+     "end": 49.72
+    },
+    {
+     "text": "something!",
+     "start": 49.72,
+     "end": 50.22
+    }
+   ]
+  },
+  {
+   "who": "santa",
+   "say": "I have one gift left. Wrapped. Free delivery.",
+   "start": 50.715,
+   "end": 53.514,
+   "words": [
+    {
+     "text": "I",
+     "start": 50.715,
+     "end": 50.82
+    },
+    {
+     "text": "have",
+     "start": 50.82,
+     "end": 50.98
+    },
+    {
+     "text": "one",
+     "start": 50.98,
+     "end": 51.32
+    },
+    {
+     "text": "gift",
+     "start": 51.32,
+     "end": 51.52
+    },
+    {
+     "text": "left.",
+     "start": 51.52,
+     "end": 51.9
+    },
+    {
+     "text": "Wrapped.",
+     "start": 52.4,
+     "end": 52.62
+    },
+    {
+     "text": "Free",
+     "start": 52.88,
+     "end": 53.04
+    },
+    {
+     "text": "delivery.",
+     "start": 53.04,
+     "end": 53.34
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "Merry Christmas.",
+   "start": 53.795,
+   "end": 54.681,
+   "words": [
+    {
+     "text": "Merry",
+     "start": 53.88,
+     "end": 54.04
+    },
+    {
+     "text": "Christmas.",
+     "start": 54.04,
+     "end": 54.4
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "I said no gifts.",
+   "start": 54.966,
+   "end": 56.419,
+   "words": [
+    {
+     "text": "I",
+     "start": 54.966,
+     "end": 55.08
+    },
+    {
+     "text": "said",
+     "start": 55.08,
+     "end": 55.42
+    },
+    {
+     "text": "no",
+     "start": 55.42,
+     "end": 55.78
+    },
+    {
+     "text": "gifts.",
+     "start": 55.78,
+     "end": 56.18
+    }
+   ]
+  },
+  {
+   "who": "him",
+   "say": "You got me fourteen.",
+   "start": 56.55,
+   "end": 57.776,
+   "words": [
+    {
+     "text": "You",
+     "start": 56.55,
+     "end": 56.64
+    },
+    {
+     "text": "got",
+     "start": 56.64,
+     "end": 56.78
+    },
+    {
+     "text": "me",
+     "start": 56.78,
+     "end": 56.98
+    },
+    {
+     "text": "fourteen.",
+     "start": 56.98,
+     "end": 57.3
+    }
+   ]
+  },
+  {
+   "who": "her",
+   "say": "That's different.",
+   "start": 57.978,
+   "end": 59.22,
+   "words": [
+    {
+     "text": "That's",
+     "start": 58.12,
+     "end": 58.92
+    },
+    {
+     "text": "different.",
+     "start": 58.92,
+     "end": 59.12
+    }
+   ]
+  }
+ ]
+}

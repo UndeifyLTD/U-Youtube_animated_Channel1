@@ -1,8 +1,7 @@
-# The lines to record, in order. Needs the voice-tool update in the plan (Task 1): `voices:` and `level:` are new.
-# voices: one voice per speaker, picked from the 21 on Eleven v4. him is liam (chosen from the hook recordings); her and santa are first guesses until auditioned.
-# level: loudness in dB against a normal line. A whisper is about -9, a shout about +4. Changing it costs nothing.
-# pause: the silence after a line, in seconds. Changing it costs nothing.
-# To record a line again, add "take: 2" to it.
+# This episode's audio was made by Isaac in ElevenLabs, one voice for every character:
+#   audio/ElevenLabs_2026-12-21T22_07_12_Mike - Animation, Explainers & Gaming_pvc_s50_sim75_v4.mp3
+# This file is only the list of lines, used to time the shots and captions (audio/timings.json).
+# DO NOT run "voice --record" on it: it would pay to record voices nobody will use. The settings below are not used.
 model: elevenlabs/eleven-v4
 voices:
   him: liam
